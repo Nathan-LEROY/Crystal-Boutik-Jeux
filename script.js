@@ -3,11 +3,9 @@
    GESTIONNAIRE DE JEUX-CONCOURS
    VERSION 2
 ========================================================= */
-
 (function () {
 
     "use strict";
-
     /* =====================================================
        ETAT GLOBAL
     ====================================================== */
@@ -1192,7 +1190,6 @@ lots,
 
         }
 
-
         if (
             state.currentGame.type === "cadeaux"
         ) {
@@ -1200,9 +1197,7 @@ lots,
             $("zoneChoixCadeaux")
                 .classList.remove("hidden");
 
-
             renderChoixCadeaux();
-
         } else {
 
             $("zoneChoixCadeaux")
@@ -4150,11 +4145,9 @@ const lotIndex =
 
         `;
 
-
         state.winners.push(
             winner
         );
-
 
         enregistrerHistorique();
 
@@ -4176,17 +4169,49 @@ function enregistrerHistorique() {
         return;
     }
 
-
     /*
      * Pour les jeux avec cadeaux,
      * enregistrer chaque attribution
      * avec le choix et le cadeau.
      */
 
-    let winnersHistorique;
+    let winnersHistorique; 
 
+       // ==========================================
+    // HISTORIQUE DU SPIN
+    // ==========================================
 
     if (
+        state.currentGame.type === "spin"
+    ) {
+
+        winnersHistorique =
+            state.spinResult
+                ? [
+
+                    {
+                        name:
+                            state.spinResult.winner.name,
+
+                        colonne:
+                            state.spinResult.colonne,
+
+                        lot:
+                            state.currentGame.lots[0]
+                                ? state.currentGame.lots[0].nom
+                                : "Lot Spin"
+                    }
+
+                ]
+                : [];
+
+    }
+
+    // ==========================================
+    // HISTORIQUE DES JEUX AVEC CADEAUX
+    // ==========================================
+
+    else if (
         state.currentGame.type === "cadeaux"
     ) {
 
@@ -4209,11 +4234,13 @@ function enregistrerHistorique() {
                 }
             );
 
-    } else {
+    }
 
-        /*
-         * Jeux classiques.
-         */
+    // ==========================================
+    // HISTORIQUE DES JEUX CLASSIQUES
+    // ==========================================
+
+    else {
 
         winnersHistorique =
             state.winners.map(
@@ -4228,8 +4255,7 @@ function enregistrerHistorique() {
             );
 
     }
-
-
+   
     const record = {
 
         id:
