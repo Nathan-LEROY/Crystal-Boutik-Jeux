@@ -1802,8 +1802,35 @@ state.spinResult = null;
         const type =
             state.currentGame.type;
 
+       if (type === "spin") {
 
-        if (type === "cadeaux") {
+    state.participants = [];
+
+    for (let i = 1; i <= 30; i++) {
+
+        state.participants.push({
+
+            id: `demo-${i}`,
+
+            name: `Participant ${i}`,
+
+            comment: "Je participe",
+
+            choice: "",
+
+            answer: "",
+
+            number: "",
+
+            eligible: true,
+
+            reason: ""
+
+        });
+
+    }
+
+} else if (type === "cadeaux") {
 
             state.participants = [
 
