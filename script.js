@@ -4334,7 +4334,6 @@ function enregistrerHistorique() {
 
     }
 
-
     container.innerHTML =
         state.history.map(
             item => `
