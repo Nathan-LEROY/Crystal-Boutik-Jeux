@@ -8,12 +8,10 @@
 
     "use strict";
 
-
     /* =====================================================
        ETAT GLOBAL
     ====================================================== */
-
-    const state = {
+   const state = {
     currentGame: null,
     participants: [],
     eligibleParticipants: [],
@@ -21,8 +19,10 @@
     winners: [],
     giftResults: [],
     keywords: [],
-    history: []
-};
+    history: [],
+    spinColumn: null,
+    spinResult: null
+}; 
 
     /* =====================================================
        OUTILS
@@ -2722,6 +2722,18 @@ function lancerTirage() {
         return;
     }
 
+       /*
+     * JEU SPIN
+     */
+
+    if (
+        state.currentGame.type === "spin"
+    ) {
+
+        tirageSpin();
+
+        return;
+    }
 
     /*
      * JEU AVEC CADEAUX
@@ -3366,7 +3378,69 @@ const nombreGagnantsUniques =
         return;
     }
 
+   /*
+ * =================================================
+ * JEU SPIN
+ * =================================================
+ */
 
+if (
+    state.currentGame &&
+    state.currentGame.type === "spin"
+) {
+
+    const resultat = state.spinResult;
+
+    if (!resultat) {
+
+        container.innerHTML =
+            "<strong>Aucun résultat Spin disponible.</strong>";
+
+        return;
+
+    }
+
+    const lot =
+        state.currentGame.lots[0];
+
+    container.innerHTML = `
+
+        <h3>
+            🎡 RÉSULTAT DU SPIN
+        </h3>
+
+        <div class="resume-tirage">
+
+            <h4>
+                🎯 Colonne sélectionnée
+            </h4>
+
+            <div class="winner-name">
+                Colonne ${resultat.colonne}
+            </div>
+
+        </div>
+
+        <div class="resultat-cadeau">
+
+            <h4>
+                🏆 Gagnant du Spin
+            </h4>
+
+            <div class="winner-name">
+                🥇 ${escapeHTML(resultat.winner.name)}
+            </div>
+
+            <div class="winner-prize">
+                🎁 ${escapeHTML(lot ? lot.nom : "Lot Spin")}
+            </div>
+
+        </div>
+
+    `;
+
+    return;
+}
     /*
      * =================================================
      * JEUX CLASSIQUES SANS CADEAUX
@@ -3382,12 +3456,10 @@ const nombreGagnantsUniques =
 
     }
 
-
     const derniersGagnants =
         state.winners.slice(
             -state.currentGame.nombreGagnants
         );
-
 
     container.innerHTML = `
 
