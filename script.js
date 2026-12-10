@@ -4166,8 +4166,7 @@ const lotIndex =
         );
 
     }
-
-    /* =====================================================
+ /* =====================================================
    HISTORIQUE
 ===================================================== */
 
@@ -4556,38 +4555,30 @@ function enregistrerHistorique() {
                 blob
             );
 
-
         const a =
             document.createElement(
                 "a"
             );
 
-
         a.href =
             url;
 
-
         a.download =
             filename;
-
 
         document.body.appendChild(
             a
         );
 
-
         a.click();
 
-
         a.remove();
-
 
         URL.revokeObjectURL(
             url
         );
 
     }
-
 
     /* =====================================================
        RESET PARTICIPANTS
@@ -4622,53 +4613,30 @@ function enregistrerHistorique() {
         state.participants =
             [];
 
-        state.eligibleParticipants =
-            [];
+        state.eligibleParticipants = [];
+        state.missionParticipants = [];
+        state.winners = [];
+        state.giftResults = [];
+        state.spinColumn = null;
+        state.spinResult = null;
 
-        state.missionParticipants =
-            [];
+        $("participantsFile").value = "";
 
-        state.winners =
-            [];
+        $("missionFile").value = "";
 
-        state.giftResults =
-    [];
+        $("etatImport").textContent = "Aucun participant chargé.";
 
-        $("participantsFile").value =
-            "";
+        $("etatMission").textContent = "Aucun participant Mission spéciale.";
 
+        $("resultatValidation").innerHTML = "";
 
-        $("missionFile").value =
-            "";
+        $("resultatTirage").classList.add("hidden");
 
+        $("resultatTirage").innerHTML = "";
 
-        $("etatImport").textContent =
-            "Aucun participant chargé.";
+        $("resultatMission").classList.add("hidden");
 
-
-        $("etatMission").textContent =
-            "Aucun participant Mission spéciale.";
-
-
-        $("resultatValidation").innerHTML =
-            "";
-
-
-        $("resultatTirage")
-            .classList.add("hidden");
-
-
-        $("resultatTirage").innerHTML =
-            "";
-
-
-        $("resultatMission")
-            .classList.add("hidden");
-
-
-        $("resultatMission").innerHTML =
-            "";
-
+        $("resultatMission").innerHTML = "";
 
         updateStats();
 
@@ -4676,14 +4644,11 @@ function enregistrerHistorique() {
 
         renderChoixCadeaux();
 
-
         showToast(
             "🗑️ Participants supprimés."
         );
 
     }
-
-
     /* =====================================================
        RESET CREATION
     ====================================================== */
