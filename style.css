@@ -1081,3 +1081,81 @@ select:focus {
     }
 
 }
+/* =====================================================
+   ROUE SPIN
+===================================================== */
+
+.spin-wheel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    gap: 15px;
+}
+
+.spin-wheel {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    max-width: 85vw;
+    max-height: 85vw;
+    border-radius: 50%;
+    border: 8px solid #333;
+    background: conic-gradient(
+        #e53935 0deg 36deg,
+        #f9a825 36deg 72deg,
+        #43a047 72deg 108deg,
+        #1e88e5 108deg 144deg,
+        #8e24aa 144deg 180deg,
+        #e53935 180deg 216deg,
+        #f9a825 216deg 252deg,
+        #43a047 252deg 288deg,
+        #1e88e5 288deg 324deg,
+        #8e24aa 324deg 360deg
+    );
+    box-shadow:
+        0 0 0 5px #f9a825,
+        0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 5s cubic-bezier(0.15, 0.65, 0.1, 1);
+}
+
+.spin-wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    background: white;
+    border: 5px solid #333;
+    border-radius: 50%;
+    font-size: 30px;
+    z-index: 2;
+}
+
+.spin-wheel-pointer {
+    color: #e53935;
+    font-size: 35px;
+    line-height: 1;
+    margin-bottom: -25px;
+    z-index: 3;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.spin-wheel-status {
+    font-weight: bold;
+    text-align: center;
+    color: #333;
+    margin-top: 10px;
+}
+
+@media (max-width: 400px) {
+    .spin-wheel {
+        width: 260px;
+        height: 260px;
+    }
+}
