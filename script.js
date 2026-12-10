@@ -4306,7 +4306,6 @@ function enregistrerHistorique() {
 
     }
 
-
     saveState();
 
     renderHistory();
@@ -4388,13 +4387,11 @@ function enregistrerHistorique() {
                                                 ? winner
                                                 : winner.name;
 
-
                                         const choice =
                                             typeof winner === "object" &&
                                             winner
                                                 ? winner.choice
                                                 : null;
-
 
                                         const lot =
                                             typeof winner === "object" &&
@@ -4402,6 +4399,11 @@ function enregistrerHistorique() {
                                                 ? winner.lot
                                                 : null;
 
+                                       const colonne =
+    typeof winner === "object" &&
+    winner
+        ? winner.colonne
+        : null;
 
                                         return `
 
@@ -4412,6 +4414,14 @@ function enregistrerHistorique() {
                                                 ${escapeHTML(
                                                     winnerName
                                                 )}
+
+                                                ${
+    colonne
+        ? `
+            — 🎯 Colonne ${colonne}
+        `
+        : ""
+}
 
                                                 ${
                                                     choice
