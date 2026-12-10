@@ -895,7 +895,6 @@ function obtenirChoixCadeaux() {
 
     }
 
-
     /* =====================================================
        CREATION DU JEU
     ====================================================== */
@@ -950,7 +949,6 @@ if (
 
         const missionActive =
             $("activerMission").checked;
-
 
         state.currentGame = {
 
@@ -1007,21 +1005,17 @@ lots,
 
         };
 
-
         state.participants = [];
-
         state.eligibleParticipants = [];
-
         state.missionParticipants = [];
-
         state.winners = [];
-
         state.giftResults = [];
+        state.spinColumn = null;
+        state.spinResult = null;
 
         afficherJeuActif();
 
         showSection("jeuActif");
-
 
         showToast(
             "✅ Jeu créé avec succès."
@@ -1613,30 +1607,19 @@ lots,
             return;
         }
 
-
         try {
 
             const text =
                 await file.text();
 
+            const participants = parseParticipantsCSV(text);
 
-            const participants =
-                parseParticipantsCSV(text);
-
-
-            state.participants =
-                participants;
-
-
-            state.eligibleParticipants =
-                [];
-
-
-            state.winners =
-                [];
-
-            state.giftResults =
-    [];
+           state.participants = participants;
+           state.eligibleParticipants = [];
+           state.winners = [];
+           state.giftResults = [];
+           state.spinColumn = null;
+           state.spinResult = null;
 
             $("etatImport").textContent =
                 `📥 ${participants.length} participant(s) importé(s).`;
@@ -1646,10 +1629,8 @@ lots,
 
             renderParticipants();
 
-
             $("resultatValidation").innerHTML =
                 "";
-
 
             showToast(
                 `✅ ${participants.length} participant(s) chargé(s).`
@@ -1658,7 +1639,6 @@ lots,
         } catch (error) {
 
             console.error(error);
-
 
             $("etatImport").textContent =
                 "❌ Impossible de lire le fichier.";
@@ -1782,14 +1762,12 @@ function importerCommentairesFacebook() {
     state.participants =
         participants;
 
-    state.eligibleParticipants =
-        [];
+    state.eligibleParticipants = [];
+    state.winners = [];
+    state.giftResults = [];
 
-    state.winners =
-        [];
-
-    state.giftResults =
-        [];
+state.spinColumn = null;
+state.spinResult = null;
 
     $("etatImportCommentaires").textContent =
         `💬 ${participants.length} commentaire(s) importé(s).`;
@@ -1825,7 +1803,6 @@ function importerCommentairesFacebook() {
             return;
 
         }
-
 
         const type =
             state.currentGame.type;
@@ -2035,16 +2012,11 @@ function importerCommentairesFacebook() {
 
         }
 
-
-        state.eligibleParticipants =
-            [];
-
-        state.winners =
-            [];
-
- 
-        state.giftResults =
-    [];
+        state.eligibleParticipants = [];
+        state.winners = []; 
+        state.giftResults = [];
+        state.spinColumn = null;
+        state.spinResult = null;
 
         $("etatImport").textContent =
             `🧪 ${state.participants.length} participants de démonstration chargés.`;
@@ -2687,8 +2659,175 @@ function updateStats() {
     }
 
 }
+   
+/* =====================================================
+   TIRAGE SPIN
+===================================================== */
 
-          /* =====================================================
+function tirageSpin() {
+
+    // Empêcher un deuxième gagnant.
+    if (state.spinResult) {
+
+        showToast(
+            "🎡 Le tirage Spin est déjà terminé."
+        );
+
+        return;
+    }
+
+    // Récupérer les participants disponibles.
+    const participants =
+        obtenirParticipantsDisponibles(
+            state.eligibleParticipants
+        );
+
+    if (!participants.length) {
+
+        showToast(
+            "⚠️ Aucun participant disponible pour le Spin."
+        );
+
+        return;
+    }
+
+    // Construire les 10 colonnes.
+    const colonnes = [];
+
+    for (let i = 0; i < 10; i++) {
+
+        const membres =
+            participants.filter(
+                (_, index) => index % 10 === i
+            );
+
+        if (membres.length) {
+
+            colonnes.push({
+                numero: i + 1,
+                participants: membres
+            });
+
+        }
+    }
+
+    // PREMIER CLIC : tirer une colonne.
+    if (state.spinColumn === null) {
+
+        const index =
+            randomIndex(colonnes.length);
+
+        const colonne =
+            colonnes[index];
+
+        state.spinColumn =
+            colonne.numero;
+
+        const container =
+            $("resultatTirage");
+
+        container.classList.remove("hidden");
+
+        container.innerHTML = `
+
+            <h3>
+                🎡 PREMIÈRE ÉTAPE : COLONNE TIRÉE
+            </h3>
+
+            <div class="resume-tirage">
+
+                <h4>
+                    🎯 Colonne sélectionnée
+                </h4>
+
+                <div class="winner-name">
+                    Colonne ${colonne.numero}
+                </div>
+
+                <p>
+                    ${colonne.participants.length}
+                    participant(s) dans cette colonne.
+                </p>
+
+            </div>
+
+            <div class="resultat-cadeau">
+
+                <h4>
+                    👥 Participants de la colonne ${colonne.numero}
+                </h4>
+
+                ${colonne.participants.map(
+                    participant => `
+
+                        <div class="winner-name">
+                            ${escapeHTML(participant.name)}
+                        </div>
+
+                    `
+                ).join("")}
+
+            </div>
+
+            <p class="help-text">
+                🎲 Clique une deuxième fois sur
+                « Lancer le tirage » pour sélectionner
+                le gagnant parmi ces participants.
+            </p>
+
+        `;
+
+        showToast(
+            `🎯 Colonne ${colonne.numero} sélectionnée.`
+        );
+
+        return;
+    }
+
+    // DEUXIÈME CLIC : tirer le gagnant de la colonne.
+    const participantsColonne =
+        participants.filter(
+            (_, index) =>
+                index % 10 === state.spinColumn - 1
+        );
+
+    if (!participantsColonne.length) {
+
+        showToast(
+            "⚠️ Aucun participant dans cette colonne."
+        );
+
+        return;
+    }
+
+    const winner =
+        participantsColonne[
+            randomIndex(participantsColonne.length)
+        ];
+
+    state.spinResult = {
+
+        colonne: state.spinColumn,
+
+        winner
+
+    };
+
+    state.winners.push(winner);
+
+    afficherResultatTirage();
+
+    enregistrerHistorique();
+
+    updateStats();
+
+    showToast(
+        `🏆 ${winner.name} a gagné le Spin !`
+    );
+
+}
+
+/* =====================================================
    LANCER LE TIRAGE
 ===================================================== */
 
@@ -2775,7 +2914,6 @@ function lancerTirage() {
             return;
         }
 
-
         /*
          * Lancer le tirage des cadeaux.
          */
@@ -2784,7 +2922,6 @@ function lancerTirage() {
 
         return;
     }
-
 
     /*
      * AUTRES TYPES DE JEUX
