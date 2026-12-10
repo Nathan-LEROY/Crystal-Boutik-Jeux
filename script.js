@@ -556,6 +556,32 @@
 
         }
 
+               /* -----------------------------------------------
+           SPIN
+        ------------------------------------------------ */
+
+        else if (type === "spin") {
+
+            html = `
+
+                <p class="help-text">
+                    🎡 Le Spin utilise une grille de participants
+                    organisée en trois lignes.
+                </p>
+
+                <p class="help-text">
+                    Le premier tirage sélectionne une colonne.
+                    Le deuxième tirage sélectionne un gagnant
+                    parmi les participants de cette colonne.
+                </p>
+
+                <p class="help-text">
+                    🏆 Un seul gagnant et un seul lot seront retenus.
+                </p>
+
+            `;
+
+        }
 
         container.innerHTML = html;
 
@@ -568,9 +594,20 @@
 
     function ajouterLot(nom = "", quantite = 1) {
 
-        const container = $("listeLots");
+    const container = $("listeLots");
 
-        const index = container.children.length + 1;
+    // Le Spin accepte un seul lot.
+    if (
+        getGameType() === "spin" &&
+        container.children.length >= 1
+    ) {
+        showToast(
+            "🎡 Le Spin accepte un seul lot."
+        );
+        return;
+    }
+
+    const index = container.children.length + 1;
 
 
         const div = document.createElement("div");
@@ -666,23 +703,19 @@
 
     }
 
-
     function getLots() {
 
         const lots = [];
-
 
         document.querySelectorAll(".lot-item").forEach(item => {
 
             const nom =
                 item.querySelector(".lot-nom").value.trim();
 
-
             const quantite =
                 Number(
                     item.querySelector(".lot-quantite").value
                 );
-
 
             if (nom) {
 
@@ -885,27 +918,35 @@ function obtenirChoixCadeaux() {
 
         }
 
-
         const type =
             getGameType();
 
-
-        const nombreGagnants =
-            Math.max(
-                1,
-                Number(
-                    $("nombreGagnants").value
-                ) || 1
-            );
-
+       const nombreGagnants =
+    type === "spin"
+        ? 1
+        : Math.max(
+            1,
+            Number($("nombreGagnants").value) || 1
+        );
 
         const lots =
-            getLots();
-
+    type === "spin"
+        ? getLots().slice(0, 1)
+        : getLots();
 
         const conditions =
             getConditions();
 
+       // Vérification du lot pour le Spin.
+if (
+    type === "spin" &&
+    (!lots.length || !lots[0].nom)
+) {
+    showToast(
+        "🎡 Veuillez renseigner le nom du lot Spin."
+    );
+    return;
+}
 
         const missionActive =
             $("activerMission").checked;
