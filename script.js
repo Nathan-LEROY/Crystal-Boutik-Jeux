@@ -1205,13 +1205,24 @@ lots,
 
         }
 
+                // AFFICHER LA ROUE UNIQUEMENT POUR LE SPIN
+        const spinWheelContainer =
+            $("spinWheelContainer");
+
+        if (spinWheelContainer) {
+
+            spinWheelContainer.classList.toggle(
+                "hidden",
+                state.currentGame.type !== "spin"
+            );
+
+        }
 
         updateStats();
 
         renderParticipants();
 
     }
-
 
     /* =====================================================
        CSV
@@ -2733,7 +2744,7 @@ function tirageSpin() {
         }
     }
 
-    // PREMIER CLIC : tirer une colonne.
+       // PREMIER CLIC : tirer une colonne.
     if (state.spinColumn === null) {
 
         const index =
@@ -2745,67 +2756,109 @@ function tirageSpin() {
         state.spinColumn =
             colonne.numero;
 
-        const container =
-            $("resultatTirage");
+        const wheel =
+            $("spinWheel");
 
-        container.classList.remove("hidden");
+        const status =
+            $("spinWheelStatus");
 
-        container.innerHTML = `
+        const button =
+            $("btnTirage");
 
-            <h3>
-                🎡 PREMIÈRE ÉTAPE : COLONNE TIRÉE
-            </h3>
+        // Bloquer les clics pendant la rotation.
+        button.disabled = true;
 
-            <div class="resume-tirage">
+        // Afficher le statut.
+        status.textContent =
+            "🎡 La roue tourne...";
 
-                <h4>
-                    🎯 Colonne sélectionnée
-                </h4>
+        // Calculer l'angle de la colonne sélectionnée.
+        const angleCible =
+            360 - (
+                (colonne.numero - 1) * 36 + 18
+            );
 
-                <div class="winner-name">
-                    Colonne ${colonne.numero}
+        const rotationActuelle =
+            state.spinRotation || 0;
+
+        const decalage =
+            (
+                angleCible -
+                (rotationActuelle % 360) +
+                360
+            ) % 360;
+
+        const rotationFinale =
+            rotationActuelle +
+            (360 * 5) +
+            decalage;
+
+        state.spinRotation =
+            rotationFinale;
+
+        // Lancer la roue.
+        wheel.style.transform =
+            `rotate(${rotationFinale}deg)`;
+
+        // Attendre la fin de la rotation.
+        setTimeout(() => {
+
+            button.disabled = false;
+
+            status.textContent =
+                `🎯 Colonne ${colonne.numero} sélectionnée !`;
+
+            const container =
+                $("resultatTirage");
+
+            container.classList.remove("hidden");
+
+            container.innerHTML = `
+                <h3>🎡 PREMIÈRE ÉTAPE : COLONNE TIRÉE</h3>
+
+                <div class="resume-tirage">
+                    <h4>🎯 Colonne sélectionnée</h4>
+
+                    <div class="winner-name">
+                        Colonne ${colonne.numero}
+                    </div>
+
+                    <p>
+                        ${colonne.participants.length}
+                        participant(s) dans cette colonne.
+                    </p>
                 </div>
 
-                <p>
-                    ${colonne.participants.length}
-                    participant(s) dans cette colonne.
+                <div class="resultat-cadeau">
+                    <h4>
+                        👥 Participants de la colonne ${colonne.numero}
+                    </h4>
+
+                    ${colonne.participants.map(
+                        participant => `
+                            <div class="winner-name">
+                                ${escapeHTML(participant.name)}
+                            </div>
+                        `
+                    ).join("")}
+                </div>
+
+                <p class="help-text">
+                    🎲 Clique une deuxième fois sur
+                    « Lancer le tirage » pour sélectionner
+                    le gagnant parmi ces participants.
                 </p>
+            `;
 
-            </div>
+            showToast(
+                `🎯 Colonne ${colonne.numero} sélectionnée.`
+            );
 
-            <div class="resultat-cadeau">
-
-                <h4>
-                    👥 Participants de la colonne ${colonne.numero}
-                </h4>
-
-                ${colonne.participants.map(
-                    participant => `
-
-                        <div class="winner-name">
-                            ${escapeHTML(participant.name)}
-                        </div>
-
-                    `
-                ).join("")}
-
-            </div>
-
-            <p class="help-text">
-                🎲 Clique une deuxième fois sur
-                « Lancer le tirage » pour sélectionner
-                le gagnant parmi ces participants.
-            </p>
-
-        `;
-
-        showToast(
-            `🎯 Colonne ${colonne.numero} sélectionnée.`
-        );
+        }, 5100);
 
         return;
     }
-
+   
     // DEUXIÈME CLIC : tirer le gagnant de la colonne.
     const participantsColonne =
         participants.filter(
