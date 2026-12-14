@@ -670,50 +670,7 @@ function afficherParticipantsRoueSpin(
 
             `;
 
-        }
-
-
-        /* -----------------------------------------------
-           MISSION
-        ------------------------------------------------ */
-
-        else if (type === "mission") {
-
-            html = `
-
-                <div class="form-group">
-
-                    <label for="missionPrincipale">
-                        Mission à réaliser
-                    </label>
-
-                    <textarea
-                        id="missionPrincipale"
-                        rows="3"
-                        placeholder="Ex : inviter 5 amis à suivre la page"
-                    ></textarea>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="preuvePrincipale">
-                        Preuve demandée
-                    </label>
-
-                    <input
-                        type="text"
-                        id="preuvePrincipale"
-                        placeholder="Ex : capture d'écran"
-                    >
-
-                </div>
-
-            `;
-
-        }
-
+        }   
 
         /* -----------------------------------------------
            PERSONNALISE
@@ -1272,26 +1229,7 @@ lots,
                         : NaN
                 );
 
-        }
-
-
-        if (type === "mission") {
-
-            options.mission =
-                $("missionPrincipale")
-                    ? $("missionPrincipale")
-                        .value.trim()
-                    : "";
-
-
-            options.preuve =
-                $("preuvePrincipale")
-                    ? $("preuvePrincipale")
-                        .value.trim()
-                    : "";
-
-        }
-
+        }     
 
         if (type === "personnalise") {
 
@@ -1301,7 +1239,6 @@ lots,
                         .value.trim()
                     : "";
 
-
             options.methode =
                 $("methodePersonnalisee")
                     ? $("methodePersonnalisee").value
@@ -1309,11 +1246,9 @@ lots,
 
         }
 
-
         return options;
 
     }
-
 
     /* =====================================================
        AFFICHAGE JEU ACTIF
