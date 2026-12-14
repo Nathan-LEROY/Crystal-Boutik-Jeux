@@ -2693,6 +2693,7 @@ function updateStats() {
 
 }
    
+
 /* =====================================================
    TIRAGE SPIN
 ===================================================== */
@@ -2701,11 +2702,7 @@ function tirageSpin() {
 
     // Empêcher un deuxième gagnant.
     if (state.spinResult) {
-
-        showToast(
-            "🎡 Le tirage Spin est déjà terminé."
-        );
-
+        showToast("🎡 Le tirage Spin est déjà terminé.");
         return;
     }
 
@@ -2716,11 +2713,9 @@ function tirageSpin() {
         );
 
     if (!participants.length) {
-
         showToast(
             "⚠️ Aucun participant disponible pour le Spin."
         );
-
         return;
     }
 
@@ -2735,16 +2730,14 @@ function tirageSpin() {
             );
 
         if (membres.length) {
-
             colonnes.push({
                 numero: i + 1,
                 participants: membres
             });
-
         }
     }
 
-       // PREMIER CLIC : tirer une colonne.
+    // PREMIER CLIC : afficher les participants et tirer une colonne.
     if (state.spinColumn === null) {
 
         const index =
@@ -2765,10 +2758,44 @@ function tirageSpin() {
         const button =
             $("btnTirage");
 
+        // AFFICHER LES PARTICIPANTS SUR LA ROUE.
+        const namesContainer =
+            $("spinWheelNames");
+
+        if (namesContainer) {
+
+            namesContainer.innerHTML =
+                colonnes.map(colonne => {
+
+                    const angle =
+                        (colonne.numero - 1) * 36 + 18;
+
+                    const noms =
+                        colonne.participants.map(
+                            participant =>
+                                escapeHTML(participant.name)
+                        ).join("<br>");
+
+                    return `
+                        <div
+                            class="spin-wheel-name"
+                            style="
+                                transform:
+                                    rotate(${angle}deg)
+                                    translateY(-105px)
+                                    rotate(-${angle}deg);
+                            "
+                        >
+                            ${noms}
+                        </div>
+                    `;
+
+                }).join("");
+        }
+
         // Bloquer les clics pendant la rotation.
         button.disabled = true;
 
-        // Afficher le statut.
         status.textContent =
             "🎡 La roue tourne...";
 
@@ -2858,7 +2885,7 @@ function tirageSpin() {
 
         return;
     }
-   
+
     // DEUXIÈME CLIC : tirer le gagnant de la colonne.
     const participantsColonne =
         participants.filter(
@@ -2867,11 +2894,9 @@ function tirageSpin() {
         );
 
     if (!participantsColonne.length) {
-
         showToast(
             "⚠️ Aucun participant dans cette colonne."
         );
-
         return;
     }
 
@@ -2881,11 +2906,8 @@ function tirageSpin() {
         ];
 
     state.spinResult = {
-
         colonne: state.spinColumn,
-
         winner
-
     };
 
     state.winners.push(winner);
@@ -2901,7 +2923,6 @@ function tirageSpin() {
     );
 
 }
-
 /* =====================================================
    LANCER LE TIRAGE
 ===================================================== */
