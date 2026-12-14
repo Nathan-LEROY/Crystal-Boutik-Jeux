@@ -2331,7 +2331,29 @@ if (
                 participant =>
                     participant.eligible
             );
-       
+       // MÉLANGER LES PARTICIPANTS POUR LE SPIN.
+if (type === "spin") {
+
+    for (
+        let i = state.eligibleParticipants.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [
+            state.eligibleParticipants[i],
+            state.eligibleParticipants[j]
+        ] = [
+            state.eligibleParticipants[j],
+            state.eligibleParticipants[i]
+        ];
+
+    }
+
+}       
         // AFFICHER LES PARTICIPANTS SUR LA ROUE SPIN
        $("spinWheel").style.background = "";
        
