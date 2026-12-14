@@ -3141,11 +3141,12 @@ if (!state.spinParticipantsConfirmed) {
         return;
     }
    
-    // Choisir le gagnant de la colonne.
-    const winner =
-        participantsColonne[
-            randomIndex(participantsColonne.length)
-        ];
+    // Choisir le gagnant et mémoriser sa position.
+const winnerIndex =
+    randomIndex(participantsColonne.length);
+
+const winner =
+    participantsColonne[winnerIndex];
 
     const wheel =
         $("spinWheel");
@@ -3162,18 +3163,34 @@ if (!state.spinParticipantsConfirmed) {
     status.textContent =
         "🎡 La roue tourne pour désigner le gagnant...";
 
-    // Faire tourner la roue une deuxième fois.
-    const rotationActuelle =
-        state.spinRotation || 0;
+   // Faire tourner la roue jusqu'au gagnant sélectionné.
+const rotationActuelle =
+    state.spinRotation || 0;
 
-    const rotationFinale =
-        rotationActuelle + (360 * 5);
+const angleSecteur =
+    360 / participantsColonne.length;
 
-    state.spinRotation =
-        rotationFinale;
+const angleGagnant =
+    winnerIndex * angleSecteur +
+    angleSecteur / 2;
 
-    wheel.style.transform =
-        `rotate(${rotationFinale}deg)`;
+const decalage =
+    (
+        360 - angleGagnant -
+        (rotationActuelle % 360) +
+        360
+    ) % 360;
+
+const rotationFinale =
+    rotationActuelle +
+    (360 * 5) +
+    decalage;
+
+state.spinRotation =
+    rotationFinale;
+
+wheel.style.transform =
+    `rotate(${rotationFinale}deg)`;
 
     // Attendre la fin de la rotation.
     setTimeout(() => {
@@ -3202,6 +3219,7 @@ if (!state.spinParticipantsConfirmed) {
 
     }, 5100);
 }
+   
 /* =====================================================
    LANCER LE TIRAGE
 ===================================================== */
