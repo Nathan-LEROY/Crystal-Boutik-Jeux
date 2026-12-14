@@ -122,6 +122,30 @@
     }   
 
    /* =====================================================
+   LETTRES DES PARTICIPANTS SUR LA ROUE SPIN
+===================================================== */
+
+function obtenirLettreSpin(index) {
+
+    let numero = index + 1;
+    let lettres = "";
+
+    while (numero > 0) {
+
+        const reste =
+            (numero - 1) % 26;
+
+        lettres =
+            String.fromCharCode(65 + reste) +
+            lettres;
+
+        numero =
+            Math.floor((numero - 1) / 26);
+    }
+
+    return lettres;
+}
+   /* =====================================================
    AFFICHAGE VISUEL DES PARTICIPANTS SUR LA ROUE SPIN
 ===================================================== */
 
@@ -291,7 +315,7 @@ function afficherParticipantsRoueSpin(
                             rotate(-${angle}deg);
                     "
                 >
-                    ${escapeHTML(participant.name)}
+                    ${escapeHTML(participant.spinLabel || participant.name)}
                 </div>
             `);
 
@@ -2537,6 +2561,20 @@ if (type === "spin") {
     }
 
 }       
+
+       // Attribuer une lettre à chaque participant.
+if (type === "spin") {
+
+    state.eligibleParticipants.forEach(
+        (participant, index) => {
+
+            participant.spinLabel =
+                obtenirLettreSpin(index);
+
+        }
+    );
+
+}
         // AFFICHER LES PARTICIPANTS SUR LA ROUE SPIN
        $("spinWheel").style.background = "";
        
