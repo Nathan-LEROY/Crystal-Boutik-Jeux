@@ -2332,6 +2332,89 @@ if (
                     participant.eligible
             );
 
+       
+        // AFFICHER LES PARTICIPANTS SUR LA ROUE SPIN
+        if (
+            type === "spin"
+        ) {
+
+            const namesContainer =
+                $("spinWheelNames");
+
+            const wheelContainer =
+                $("spinWheelContainer");
+
+            const status =
+                $("spinWheelStatus");
+
+            // Afficher la roue.
+            if (wheelContainer) {
+                wheelContainer.classList.remove("hidden");
+            }
+
+            // Répartir les participants éligibles
+            // dans les 10 secteurs.
+            const colonnes = [];
+
+            for (let i = 0; i < 10; i++) {
+
+                const membres =
+                    state.eligibleParticipants.filter(
+                        (_, index) => index % 10 === i
+                    );
+
+                if (membres.length) {
+
+                    colonnes.push({
+                        numero: i + 1,
+                        participants: membres
+                    });
+
+                }
+            }
+
+            // Afficher les noms sur la roue.
+            if (namesContainer) {
+
+                namesContainer.innerHTML =
+                    colonnes.map(colonne => {
+
+                        const angle =
+                            (colonne.numero - 1) * 36 + 18;
+
+                        const noms =
+                            colonne.participants.map(
+                                participant =>
+                                    escapeHTML(participant.name)
+                            ).join("<br>");
+
+                        return `
+                            <div
+                                class="spin-wheel-name"
+                                style="
+                                    transform:
+                                        rotate(${angle}deg)
+                                        translateY(-105px)
+                                        rotate(-${angle}deg);
+                                "
+                            >
+                                ${noms}
+                            </div>
+                        `;
+
+                    }).join("");
+
+            }
+
+            // Prévenir que les participants sont affichés.
+            if (status) {
+
+                status.textContent =
+                    `✅ ${state.eligibleParticipants.length} participant(s) prêt(s) pour le Spin.`;
+
+            }
+
+        }
 
         /*
          * Important :
