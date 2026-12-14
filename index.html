@@ -177,161 +177,52 @@
 
             <p class="help-text">
                 Le choix du type détermine les options disponibles.
-            </p>
-
+            </p>     
 
             <div class="game-types">
 
-                <label class="game-type">
+    <label class="game-type">
 
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="simple"
-                        checked
-                    >
+        <input
+            type="radio"
+            name="typeJeu"
+            value="cadeaux"
+            checked
+        >
 
-                    <span class="game-type-content">
-                        <span class="game-type-icon">🎲</span>
+        <span class="game-type-content">
+            <span class="game-type-icon">🎁</span>
 
-                        <strong>Tirage simple</strong>
+            <strong>Choix de cadeaux</strong>
 
-                        <small>
-                            Tous les participants entrent dans un même tirage.
-                        </small>
-                    </span>
+            <small>
+                Exemple : A, B ou C.
+            </small>
+        </span>
 
-                </label>
+    </label>
 
+    <label class="game-type">
 
-                <label class="game-type">
+        <input
+            type="radio"
+            name="typeJeu"
+            value="spin"
+        >
 
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="cadeaux"
-                    >
+        <span class="game-type-content">
+            <span class="game-type-icon">🎡</span>
 
-                    <span class="game-type-content">
-                        <span class="game-type-icon">🎁</span>
+            <strong>Spin</strong>
 
-                        <strong>Choix de cadeaux</strong>
+            <small>
+                Tirage avec une roue en trois lignes et un seul lot.
+            </small>
+        </span>
 
-                        <small>
-                            Exemple : A, B ou C.
-                        </small>
-                    </span>
+    </label>
 
-                </label>
-
-
-                <label class="game-type">
-
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="question"
-                    >
-
-                    <span class="game-type-content">
-                        <span class="game-type-icon">❓</span>
-
-                        <strong>Question / réponse</strong>
-
-                        <small>
-                            Seuls les participants ayant la bonne réponse sont retenus.
-                        </small>
-                    </span>
-
-                </label>
-
-
-                <label class="game-type">
-
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="nombre"
-                    >
-
-                    <span class="game-type-content">
-                        <span class="game-type-icon">🔢</span>
-
-                        <strong>Deviner un nombre</strong>
-
-                        <small>
-                            Les participants proposent un nombre.
-                        </small>
-                    </span>
-
-                </label>
-
-
-                <label class="game-type">
-
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="mission"
-                    >
-
-                    <span class="game-type-content">
-                        <span class="game-type-icon">🔥</span>
-
-                        <strong>Mission spéciale</strong>
-
-                        <small>
-                            Jeu basé sur une mission particulière.
-                        </small>
-                    </span>
-
-                </label>
-
-
-                <label class="game-type">
-
-                    <input
-                        type="radio"
-                        name="typeJeu"
-                        value="personnalise"
-                    >
-
-                    <span class="game-type-content">
-                        <span class="game-type-icon">⚙️</span>
-
-                        <strong>Jeu personnalisé</strong>
-
-                        <small>
-                            Configuration libre.
-                        </small>
-                    </span>
-
-                </label>
-
-                <label class="game-type">
-
-    <input
-        type="radio"
-        name="typeJeu"
-        value="spin"
-    >
-
-    <span class="game-type-content">
-        <span class="game-type-icon">🎡</span>
-
-        <strong>Spin</strong>
-
-        <small>
-            Tirage avec une roue en trois lignes et un seul lot.
-        </small>
-    </span>
-
-</label>
-
-            </div>
-
-        </div>
-
+</div>
 
         <!-- OPTIONS DU TYPE -->
 
@@ -437,90 +328,9 @@
 
             </div>
 
-
             <div id="listeConditions"></div>
 
-        </div>
-
-
-        <!-- MISSION SPECIALE -->
-
-        <div class="card mission-card">
-
-            <div class="card-title-row">
-
-                <div>
-                    <h3>🔥 Mission spéciale</h3>
-
-                    <p class="help-text">
-                        Fonction facultative.
-                    </p>
-                </div>
-
-                <label class="switch">
-
-                    <input
-                        type="checkbox"
-                        id="activerMission"
-                    >
-
-                    <span class="slider"></span>
-
-                </label>
-
-            </div>
-
-
-            <div id="configurationMission" class="hidden">
-
-                <div class="form-group">
-
-                    <label for="conditionMission">
-                        Condition de la mission
-                    </label>
-
-                    <input
-                        type="text"
-                        id="conditionMission"
-                        placeholder="Ex : inviter 5 amis à suivre la page"
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="recompenseMission">
-                        Récompense
-                    </label>
-
-                    <input
-                        type="text"
-                        id="recompenseMission"
-                        placeholder="Ex : 10 000 AR"
-                    >
-
-                </div>
-
-
-                <label class="checkbox-label">
-
-                    <input
-                        type="checkbox"
-                        id="preuveMission"
-                        checked
-                    >
-
-                    <span>
-                        Une preuve est obligatoire
-                    </span>
-
-                </label>
-
-            </div>
-
-        </div>
-
+        </div>   
 
         <div class="action-center">
 
@@ -957,73 +767,9 @@ David : Je participe pour A"
                 class="draw-result hidden"
             ></div>
 
-        </div>
-
-
-        <!-- MISSION -->
-
-        <div
-            id="zoneMissionJeu"
-            class="card mission-card hidden"
-        >
-
-            <div class="card-title-row">
-
-                <div>
-
-                    <h3>🔥 Mission spéciale</h3>
-
-                    <p id="missionDescription"></p>
-
-                </div>
-
-                <span class="mission-prize">
-                    <span id="missionRecompense">—</span>
-                </span>
-
-            </div>
-
-
-            <div class="upload-box">
-
-                <input
-                    type="file"
-                    id="missionFile"
-                    accept=".csv,text/csv"
-                >
-
-                <label for="missionFile">
-                    📂 Importer les participants validés
-                </label>
-
-            </div>
-
-
-            <div
-                id="etatMission"
-                class="status-box"
-            >
-                Aucun participant Mission spéciale.
-            </div>
-
-
-            <button
-                id="btnTirageMission"
-                class="btn btn-mission btn-large"
-            >
-                🔥 TIRER LA MISSION SPÉCIALE
-            </button>
-
-
-            <div
-                id="resultatMission"
-                class="draw-result hidden"
-            ></div>
-
-        </div>
+        </div>     
 
     </section>
-
 
     <!-- ======================================================
          HISTORIQUE
