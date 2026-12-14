@@ -2985,6 +2985,41 @@ function tirageSpin() {
         return;
     }
 
+   
+    // AFFICHER UNIQUEMENT LES PARTICIPANTS
+    // DE LA COLONNE SÉLECTIONNÉE.
+    const namesContainer =
+        $("spinWheelNames");
+
+    if (namesContainer) {
+
+        namesContainer.innerHTML =
+            participantsColonne.map(
+                (participant, index) => {
+
+                    const angle =
+                        (index * 360 / participantsColonne.length) +
+                        (180 / participantsColonne.length);
+
+                    return `
+                        <div
+                            class="spin-wheel-name"
+                            style="
+                                transform:
+                                    rotate(${angle}deg)
+                                    translateY(-105px)
+                                    rotate(-${angle}deg);
+                            "
+                        >
+                            ${escapeHTML(participant.name)}
+                        </div>
+                    `;
+
+                }
+            ).join("");
+
+    }
+
     // Choisir le gagnant de la colonne.
     const winner =
         participantsColonne[
