@@ -3642,27 +3642,7 @@ function enregistrerHistorique() {
                 }
             );
 
-    }
-
-    // ==========================================
-    // HISTORIQUE DES JEUX CLASSIQUES
-    // ==========================================
-
-    else {
-
-        winnersHistorique =
-            state.winners.map(
-                winner => {
-
-                    return {
-                        name:
-                            winner.name
-                    };
-
-                }
-            );
-
-    }
+    }   
    
     const record = {
 
