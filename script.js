@@ -496,7 +496,7 @@ function afficherParticipantsRoueSpin(
            CADEAUX
         ------------------------------------------------ */
 
-        else if (type === "cadeaux") {
+       if (type === "cadeaux") {
 
             html = `
 
@@ -1664,120 +1664,7 @@ state.spinResult = null;
 
             reason: ""
 
-        });
-
-    }
-
-} else if (type === "cadeaux") {
-
-            state.participants = [
-
-                {
-                    id: "demo-1",
-                    name: "Alice",
-                    comment: "Je participe A",
-                    choice: "A",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-2",
-                    name: "Bruno",
-                    comment: "Je choisis B",
-                    choice: "B",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-3",
-                    name: "Caroline",
-                    comment: "Mon choix C",
-                    choice: "C",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-4",
-                    name: "David",
-                    comment: "Je prends A",
-                    choice: "A",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-5",
-                    name: "Emma",
-                    comment: "Choix B",
-                    choice: "B",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                }
-
-            ];  
-    
-        } else {
-
-            state.participants = [
-
-                {
-                    id: "demo-1",
-                    name: "Alice",
-                    comment: "Je participe",
-                    choice: "",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-2",
-                    name: "Bruno",
-                    comment: "Je participe",
-                    choice: "",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-3",
-                    name: "Caroline",
-                    comment: "Je participe",
-                    choice: "",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-4",
-                    name: "David",
-                    comment: "Je participe",
-                    choice: "",
-                    answer: "",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                }
-
-            ];
+        });  
 
         }
 
@@ -1801,7 +1688,7 @@ state.spinResult = null;
         );
 
     }
-
+       }
 
     /* =====================================================
        VALIDATION
@@ -2723,92 +2610,7 @@ function lancerTirage() {
         return;
     }
 
-    /*
-     * AUTRES TYPES DE JEUX
-     */
-
-    const disponibles =
-        obtenirParticipantsDisponibles(
-            state.eligibleParticipants
-        );
-
-
-    if (!disponibles.length) {
-
-        showToast(
-            "⚠️ Tous les participants disponibles ont déjà gagné."
-        );
-
-        return;
-    }
-
-
-    /*
-     * Tirage classique.
-     */
-
-    const gagnants = [];
-
-
-    const nombreGagnants =
-        Math.min(
-            state.currentGame.nombreGagnants,
-            disponibles.length
-        );
-
-
-    const participantsDisponibles =
-        [...disponibles];
-
-
-    while (
-        gagnants.length <
-        nombreGagnants
-    ) {
-
-        const index =
-            randomIndex(
-                participantsDisponibles.length
-            );
-
-
-        const winner =
-            participantsDisponibles.splice(
-                index,
-                1
-            )[0];
-
-
-        gagnants.push(
-            winner
-        );
-
-    }
-
-
-    /*
-     * Ajouter les gagnants.
-     */
-
-    state.winners.push(
-        ...gagnants
-    );
-
-
-    afficherResultatTirage();
-
-
-    enregistrerHistorique();
-
-    updateStats();
-
-
-    showToast(
-        "🏆 Tirage terminé."
-    );
-
 }
-     
          /* =====================================================
         GESTION DES QUANTITES DE CADEAUX
         ====================================================== */
@@ -2822,7 +2624,6 @@ function lancerTirage() {
         );
 
     }
-
 
     function obtenirQuantiteLot(choice) {
 
@@ -3377,59 +3178,7 @@ if (
     `;
 
     return;
-}
-    /*
-     * =================================================
-     * JEUX CLASSIQUES SANS CADEAUX
-     * =================================================
-     */
-
-    if (!state.winners.length) {
-
-        container.innerHTML =
-            "<strong>Aucun gagnant.</strong>";
-
-        return;
-
-    }
-
-    const derniersGagnants =
-        state.winners.slice(
-            -state.currentGame.nombreGagnants
-        );
-
-    container.innerHTML = `
-
-        <h3>
-            🏆 Gagnant(s)
-        </h3>
-
-        ${derniersGagnants.map(
-            (winner, index) => `
-
-                <div class="winner-name">
-
-                    ${index + 1}.
-                    ${escapeHTML(
-                        winner.name
-                    )}
-
-                </div>
-
-                <div class="winner-prize">
-
-                    ${escapeHTML(
-                        state.currentGame.lots[index]
-                            ? state.currentGame.lots[index].nom
-                            : "Gagnant du jeu"
-                    )}
-
-                </div>
-
-            `
-        ).join("")}
-
-    `;
+}   
 
 } 
     
