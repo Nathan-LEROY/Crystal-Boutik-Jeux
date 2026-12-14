@@ -12,8 +12,7 @@
    const state = {
     currentGame: null,
     participants: [],
-    eligibleParticipants: [],
-    missionParticipants: [],
+    eligibleParticipants: [],    
     winners: [],
     giftResults: [],
     keywords: [],
@@ -1176,31 +1175,7 @@ keywords:
 
 lots,
 
-            conditions,
-
-            mission:
-                missionActive
-                    ? {
-
-                        active: true,
-
-                        condition:
-                            $("conditionMission")
-                                .value.trim(),
-
-                        recompense:
-                            $("recompenseMission")
-                                .value.trim(),
-
-                        preuve:
-                            $("preuveMission").checked
-
-                    }
-                    : {
-
-                        active: false
-
-                    },
+            conditions,           
 
             options:
                 lireOptionsJeu(type),
@@ -1211,8 +1186,7 @@ lots,
         };
 
         state.participants = [];
-        state.eligibleParticipants = [];
-        state.missionParticipants = [];
+        state.eligibleParticipants = [];        
         state.winners = [];
         state.giftResults = [];
         state.spinColumn = null;
@@ -1227,7 +1201,6 @@ lots,
         );
 
     }
-
 
     /* =====================================================
        LECTURE DES OPTIONS
@@ -4920,15 +4893,12 @@ function enregistrerHistorique() {
             [];
 
         state.eligibleParticipants = [];
-        state.missionParticipants = [];
         state.winners = [];
         state.giftResults = [];
         state.spinColumn = null;
         state.spinResult = null;
 
         $("participantsFile").value = "";
-
-        $("missionFile").value = "";
 
         $("etatImport").textContent = "Aucun participant chargé.";
 
@@ -5197,27 +5167,7 @@ $("btnAjouterMotCle")
                 "click",
                 () =>
                     ajouterCondition()
-            );
-
-
-        /* -----------------------------------------------
-           MISSION
-        ------------------------------------------------ */
-
-        $("activerMission")
-            .addEventListener(
-                "change",
-                function () {
-
-                    $("configurationMission")
-                        .classList.toggle(
-                            "hidden",
-                            !this.checked
-                        );
-
-                }
-            );
-
+            );       
 
         /* -----------------------------------------------
            CREER
