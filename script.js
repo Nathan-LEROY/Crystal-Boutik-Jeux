@@ -853,9 +853,7 @@ function afficherParticipantsRoueSpin(
 
         `;
 
-
         container.appendChild(div);
-
 
         div.querySelector(
             ".btn-supprimer-lot"
@@ -2581,36 +2579,8 @@ if (type === "spin") {
                 }
             }
 
-            // Afficher les noms sur la roue.
-            if (namesContainer) {
-
-                namesContainer.innerHTML =
-                    colonnes.map(colonne => {
-
-                        const angle =
-                            (colonne.numero - 1) * 36 + 18;
-
-                        const noms =
-    colonne.participants.map(
-        participant => escapeHTML(participant.name)
-    ).join("<br>");
-                        return `
-                            <div
-                                class="spin-wheel-name"
-                                style="
-                                    transform:
-                                        rotate(${angle}deg)
-                                        translateY(-105px)
-                                        rotate(-${angle}deg);
-                                "
-                            >
-                                ${noms}
-                            </div>
-                        `;
-
-                    }).join("");
-
-            }
+            // Afficher les noms et les séparations sur la roue.
+afficherParticipantsRoueSpin(colonnes, 36, true);
 
             // Prévenir que les participants sont affichés.
             if (status) {
@@ -3048,40 +3018,8 @@ function tirageSpin() {
         const button =
             $("btnTirage");
 
-        // AFFICHER LES PARTICIPANTS SUR LA ROUE.
-        const namesContainer =
-            $("spinWheelNames");
-
-        if (namesContainer) {
-
-            namesContainer.innerHTML =
-                colonnes.map(colonne => {
-
-                    const angle =
-                        (colonne.numero - 1) * 36 + 18;
-
-                    const noms =
-                        colonne.participants.map(
-                            participant =>
-                                escapeHTML(participant.name)
-                        ).join("<br>");
-
-                    return `
-                        <div
-                            class="spin-wheel-name"
-                            style="
-                                transform:
-                                    rotate(${angle}deg)
-                                    translateY(-105px)
-                                    rotate(-${angle}deg);
-                            "
-                        >
-                            ${noms}
-                        </div>
-                    `;
-
-                }).join("");
-        }
+        // AFFICHER LES PARTICIPANTS AVEC LEURS SÉPARATIONS.
+afficherParticipantsRoueSpin(colonnes, 36, true);
 
         // Bloquer les clics pendant la rotation.
         button.disabled = true;
@@ -5518,32 +5456,20 @@ $("btnImporterCommentaires")
                 $("spinWheel").style.background =
                     `conic-gradient(${segmentsRoue.join(", ")})`;
 
-                const namesContainer =
-                    $("spinWheelNames");
+                // Afficher les participants avec leurs séparations.
+const groupesParticipants =
+    participantsColonne.map(
+        (participant, index) => ({
+            numero: index + 1,
+            participants: [participant]
+        })
+    );
 
-                namesContainer.innerHTML =
-                    participantsColonne.map(
-                        (participant, index) => {
-
-                            const angle =
-                                index * angleSecteur +
-                                angleSecteur / 2;
-
-                            return `
-                                <div
-                                    class="spin-wheel-name"
-                                    style="
-                                        transform:
-                                            rotate(${angle}deg)
-                                            translateY(-105px)
-                                            rotate(-${angle}deg);
-                                    "
-                                >
-                                    ${escapeHTML(participant.name)}
-                                </div>
-                            `;
-                        }
-                    ).join("");
+afficherParticipantsRoueSpin(
+    groupesParticipants,
+    angleSecteur,
+    false
+);
 
                 $("spinWheelStatus").textContent =
                     `✅ ${participantsColonne.length} participant(s) confirmé(s) dans la colonne ${state.spinColumn}.`;
@@ -5652,7 +5578,6 @@ $("btnImporterCommentaires")
 
     }
 
-
     /* =====================================================
        INITIALISATION
     ====================================================== */
@@ -5667,8 +5592,6 @@ $("btnImporterCommentaires")
 
     }
 
-
     init();
-
 
 })();
