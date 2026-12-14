@@ -2933,13 +2933,18 @@ function tirageSpin() {
         wheel.style.transform =
             `rotate(${rotationFinale}deg)`;
 
+        
         // Attendre la fin de la rotation.
         setTimeout(() => {
 
-            button.disabled = false;
+            // Bloquer le deuxième tirage jusqu'à validation.
+            button.disabled = true;
 
             status.textContent =
-                `🎯 Colonne ${colonne.numero} sélectionnée !`;
+                `🎯 Colonne ${colonne.numero} sélectionnée. Valide les participants pour continuer.`;
+
+            // Afficher le bouton de validation.
+            $("btnValiderSpin").classList.remove("hidden");
 
             const container =
                 $("resultatTirage");
@@ -2977,9 +2982,8 @@ function tirageSpin() {
                 </div>
 
                 <p class="help-text">
-                    🎲 Clique une deuxième fois sur
-                    « Lancer le tirage » pour sélectionner
-                    le gagnant parmi ces participants.
+                    ✅ Clique sur « VALIDER LES PARTICIPANTS »
+                    pour confirmer les participants du deuxième tirage.
                 </p>
             `;
 
@@ -2991,7 +2995,6 @@ function tirageSpin() {
 
         return;
     }
-
    
     // DEUXIÈME CLIC : faire tourner la roue et tirer le gagnant.
 
@@ -3007,82 +3010,7 @@ function tirageSpin() {
         );
         return;
     }
-
    
-    // ADAPTER LE NOMBRE DE SECTEURS.
-    const couleursRoue = [
-        "#e53935",
-        "#f9a825",
-        "#43a047",
-        "#1e88e5",
-        "#8e24aa",
-        "#fb8c00",
-        "#00897b",
-        "#3949ab",
-        "#d81b60",
-        "#6d4c41"
-    ];
-
-    const angleSecteur =
-        360 / participantsColonne.length;
-
-    const segmentsRoue =
-        participantsColonne.map(
-            (_, index) => {
-
-                const debut =
-                    index * angleSecteur;
-
-                const fin =
-                    (index + 1) * angleSecteur;
-
-                const couleur =
-                    couleursRoue[
-                        index % couleursRoue.length
-                    ];
-
-                return `${couleur} ${debut}deg ${fin}deg`;
-
-            }
-        );
-
-    $("spinWheel").style.background =
-        `conic-gradient(${segmentsRoue.join(", ")})`;
-   
-    // AFFICHER UNIQUEMENT LES PARTICIPANTS
-    // DE LA COLONNE SÉLECTIONNÉE.
-    const namesContainer =
-        $("spinWheelNames");
-
-    if (namesContainer) {
-
-        namesContainer.innerHTML =
-            participantsColonne.map(
-                (participant, index) => {
-
-                    const angle =
-                        (index * 360 / participantsColonne.length) +
-                        (180 / participantsColonne.length);
-
-                    return `
-                        <div
-                            class="spin-wheel-name"
-                            style="
-                                transform:
-                                    rotate(${angle}deg)
-                                    translateY(-105px)
-                                    rotate(-${angle}deg);
-                            "
-                        >
-                            ${escapeHTML(participant.name)}
-                        </div>
-                    `;
-
-                }
-            ).join("");
-
-    }
-
     // Choisir le gagnant de la colonne.
     const winner =
         participantsColonne[
@@ -5342,7 +5270,100 @@ $("btnImporterCommentaires")
                 validateParticipants
             );
 
+               /* -----------------------------------------------
+           VALIDATION DU DEUXIÈME TIRAGE SPIN
+        ------------------------------------------------ */
 
+        $("btnValiderSpin")
+            .addEventListener("click", function () {
+
+                if (state.spinColumn === null) {
+                    showToast(
+                        "⚠️ Aucune colonne n'a encore été tirée."
+                    );
+                    return;
+                }
+
+                const participantsColonne =
+                    state.eligibleParticipants.filter(
+                        (_, index) =>
+                            index % 10 === state.spinColumn - 1
+                    );
+
+                if (!participantsColonne.length) {
+                    showToast(
+                        "⚠️ Aucun participant dans cette colonne."
+                    );
+                    return;
+                }
+
+                const couleursRoue = [
+                    "#e53935",
+                    "#f9a825",
+                    "#43a047",
+                    "#1e88e5",
+                    "#8e24aa",
+                    "#fb8c00",
+                    "#00897b",
+                    "#3949ab",
+                    "#d81b60",
+                    "#6d4c41"
+                ];
+
+                const angleSecteur =
+                    360 / participantsColonne.length;
+
+                const segmentsRoue =
+                    participantsColonne.map((_, index) => {
+                        const debut = index * angleSecteur;
+                        const fin = (index + 1) * angleSecteur;
+                        const couleur =
+                            couleursRoue[index % couleursRoue.length];
+
+                        return `${couleur} ${debut}deg ${fin}deg`;
+                    });
+
+                $("spinWheel").style.background =
+                    `conic-gradient(${segmentsRoue.join(", ")})`;
+
+                const namesContainer =
+                    $("spinWheelNames");
+
+                namesContainer.innerHTML =
+                    participantsColonne.map(
+                        (participant, index) => {
+
+                            const angle =
+                                index * angleSecteur +
+                                angleSecteur / 2;
+
+                            return `
+                                <div
+                                    class="spin-wheel-name"
+                                    style="
+                                        transform:
+                                            rotate(${angle}deg)
+                                            translateY(-105px)
+                                            rotate(-${angle}deg);
+                                    "
+                                >
+                                    ${escapeHTML(participant.name)}
+                                </div>
+                            `;
+                        }
+                    ).join("");
+
+                $("spinWheelStatus").textContent =
+                    `✅ ${participantsColonne.length} participant(s) confirmé(s) dans la colonne ${state.spinColumn}.`;
+
+                $("btnValiderSpin").classList.add("hidden");
+                $("btnTirage").disabled = false;
+
+                showToast(
+                    "✅ Participants confirmés. Tu peux lancer le deuxième tirage."
+                );
+
+            });
         /* -----------------------------------------------
            EXPORT
         ------------------------------------------------ */
