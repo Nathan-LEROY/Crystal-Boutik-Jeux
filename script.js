@@ -2407,10 +2407,12 @@ if (type === "spin") {
                             (colonne.numero - 1) * 36 + 18;
 
                         const noms =
-                            colonne.participants.map(
-                                participant =>
-                                    escapeHTML(participant.name)
-                            ).join("<br>");
+    colonne.participants.map(
+        participant =>
+            `<div class="spin-wheel-participant">
+                ${escapeHTML(participant.name)}
+            </div>`
+    ).join("");
 
                         return `
                             <div
