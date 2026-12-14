@@ -119,9 +119,193 @@
 
         return copy;
 
+    }   
+
+   /* =====================================================
+   AFFICHAGE VISUEL DES PARTICIPANTS SUR LA ROUE SPIN
+===================================================== */
+
+function afficherParticipantsRoueSpin(
+    groupes,
+    angleSecteur = 36,
+    utiliserNumero = true
+) {
+
+    const namesContainer =
+        $("spinWheelNames");
+
+    const divisionsContainer =
+        $("spinWheelDivisions");
+
+    if (!namesContainer || !divisionsContainer) {
+        return;
     }
 
+    const centre = 150;
+    const rayonInterieur = 38;
+    const rayonExterieur = 145;
 
+    let lignesSVG = [];
+    let nomsHTML = [];
+
+    // Tracer les séparations radiales des secteurs.
+    const nombreSecteurs =
+        utiliserNumero
+            ? Math.round(360 / angleSecteur)
+            : groupes.length;
+
+    for (let i = 0; i < nombreSecteurs; i++) {
+
+        const angle =
+            (-90 + i * angleSecteur) * Math.PI / 180;
+
+        const x1 =
+            centre + rayonInterieur * Math.cos(angle);
+
+        const y1 =
+            centre + rayonInterieur * Math.sin(angle);
+
+        const x2 =
+            centre + rayonExterieur * Math.cos(angle);
+
+        const y2 =
+            centre + rayonExterieur * Math.sin(angle);
+
+        lignesSVG.push(`
+            <line
+                x1="${x1}"
+                y1="${y1}"
+                x2="${x2}"
+                y2="${y2}"
+                stroke="white"
+                stroke-width="1.5"
+            />
+        `);
+    }
+
+    // Tracer les cercles intérieur et extérieur.
+    lignesSVG.push(`
+        <circle
+            cx="${centre}"
+            cy="${centre}"
+            r="${rayonInterieur}"
+            fill="none"
+            stroke="white"
+            stroke-width="1.5"
+        />
+
+        <circle
+            cx="${centre}"
+            cy="${centre}"
+            r="${rayonExterieur}"
+            fill="none"
+            stroke="white"
+            stroke-width="1.5"
+        />
+    `);
+
+    groupes.forEach((groupe, index) => {
+
+        const participants =
+            groupe.participants || [];
+
+        const nombre =
+            participants.length;
+
+        if (!nombre) {
+            return;
+        }
+
+        const secteurIndex =
+            utiliserNumero
+                ? groupe.numero - 1
+                : index;
+
+        const angleDebut =
+            -90 + secteurIndex * angleSecteur;
+
+        const angleFin =
+            angleDebut + angleSecteur;
+
+        const angleMilieu =
+            secteurIndex * angleSecteur +
+            angleSecteur / 2;
+
+        // Dessiner les arcs entre les participants.
+        for (let i = 1; i < nombre; i++) {
+
+            const rayon =
+                rayonInterieur +
+                (rayonExterieur - rayonInterieur) *
+                (i / nombre);
+
+            const debutRad =
+                angleDebut * Math.PI / 180;
+
+            const finRad =
+                angleFin * Math.PI / 180;
+
+            const x1 =
+                centre + rayon * Math.cos(debutRad);
+
+            const y1 =
+                centre + rayon * Math.sin(debutRad);
+
+            const x2 =
+                centre + rayon * Math.cos(finRad);
+
+            const y2 =
+                centre + rayon * Math.sin(finRad);
+
+            lignesSVG.push(`
+                <path
+                    d="M ${x1} ${y1}
+                       A ${rayon} ${rayon}
+                       0 0 1
+                       ${x2} ${y2}"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="1.5"
+                />
+            `);
+        }
+
+        // Positionner chaque participant dans sa bande.
+        participants.forEach((participant, i) => {
+
+            const rayonMilieu =
+                rayonInterieur +
+                (rayonExterieur - rayonInterieur) *
+                ((i + 0.5) / nombre);
+
+            const angle =
+                angleMilieu;
+
+            nomsHTML.push(`
+                <div
+                    class="spin-wheel-name"
+                    style="
+                        transform:
+                            rotate(${angle}deg)
+                            translateY(-${rayonMilieu}px)
+                            rotate(-${angle}deg);
+                    "
+                >
+                    ${escapeHTML(participant.name)}
+                </div>
+            `);
+
+        });
+
+    });
+
+    divisionsContainer.innerHTML =
+        lignesSVG.join("");
+
+    namesContainer.innerHTML =
+        nomsHTML.join("");
+
+}
     /* =====================================================
        PARTICIPANT DEJA GAGNANT
     ====================================================== */
