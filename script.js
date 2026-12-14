@@ -491,26 +491,7 @@ function afficherParticipantsRoueSpin(
         const container = $("contenuOptionsJeu");
 
         let html = "";
-
-
-        /* -----------------------------------------------
-           TIRAGE SIMPLE
-        ------------------------------------------------ */
-
-        if (type === "simple") {
-
-            html = `
-
-                <p class="help-text">
-                    Tous les participants éligibles seront placés
-                    dans un même tirage.
-                </p>
-
-            `;
-
-        }
-
-
+     
         /* -----------------------------------------------
            CADEAUX
         ------------------------------------------------ */
@@ -546,130 +527,7 @@ function afficherParticipantsRoueSpin(
 
             `;
 
-        }
-
-
-        /* -----------------------------------------------
-           QUESTION
-        ------------------------------------------------ */
-
-        else if (type === "question") {
-
-            html = `
-
-                <div class="form-group">
-
-                    <label for="questionJeu">
-                        Question
-                    </label>
-
-                    <textarea
-                        id="questionJeu"
-                        rows="3"
-                        placeholder="Ex : Quel est le nom de notre page ?"
-                    ></textarea>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="bonneReponse">
-                        Bonne réponse
-                    </label>
-
-                    <input
-                        type="text"
-                        id="bonneReponse"
-                        placeholder="Ex : Crystal Boutik"
-                    >
-
-                </div>
-
-
-                <label class="checkbox-label">
-
-                    <input
-                        type="checkbox"
-                        id="ignorerMajuscules"
-                        checked
-                    >
-
-                    <span>
-                        Ne pas tenir compte des majuscules/minuscules
-                    </span>
-
-                </label>
-
-            `;
-
-        }
-
-
-        /* -----------------------------------------------
-           NOMBRE
-        ------------------------------------------------ */
-
-        else if (type === "nombre") {
-
-            html = `
-
-                <div class="form-grid">
-
-                    <div class="form-group">
-
-                        <label for="nombreMinimum">
-                            Nombre minimum
-                        </label>
-
-                        <input
-                            type="number"
-                            id="nombreMinimum"
-                            value="1"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="nombreMaximum">
-                            Nombre maximum
-                        </label>
-
-                        <input
-                            type="number"
-                            id="nombreMaximum"
-                            value="100"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="nombreCible">
-                        Nombre gagnant
-                    </label>
-
-                    <input
-                        type="number"
-                        id="nombreCible"
-                        placeholder="Ex : 57"
-                    >
-
-                </div>
-
-                <p class="help-text">
-                    Le tirage pourra retenir les participants
-                    ayant donné le nombre gagnant.
-                </p>
-
-            `;
-
-        }           
+        }         
 
        /* -----------------------------------------------
            SPIN
@@ -1131,57 +989,7 @@ lots,
                     ? mode.value
                     : "commentaire";
 
-        }
-
-
-        if (type === "question") {
-
-            options.question =
-                $("questionJeu")
-                    ? $("questionJeu").value.trim()
-                    : "";
-
-
-            options.bonneReponse =
-                $("bonneReponse")
-                    ? $("bonneReponse").value.trim()
-                    : "";
-
-
-            options.ignorerMajuscules =
-                $("ignorerMajuscules")
-                    ? $("ignorerMajuscules").checked
-                    : true;
-
-        }
-
-
-        if (type === "nombre") {
-
-            options.minimum =
-                Number(
-                    $("nombreMinimum")
-                        ? $("nombreMinimum").value
-                        : 1
-                );
-
-
-            options.maximum =
-                Number(
-                    $("nombreMaximum")
-                        ? $("nombreMaximum").value
-                        : 100
-                );
-
-
-            options.cible =
-                Number(
-                    $("nombreCible")
-                        ? $("nombreCible").value
-                        : NaN
-                );
-
-        }       
+        }        
 
         return options;
 
@@ -1922,99 +1730,8 @@ state.spinResult = null;
                     reason: ""
                 }
 
-            ];
-
-        } else if (
-            type === "question"
-        ) {
-
-            const bonne =
-                state.currentGame.options.bonneReponse ||
-                "Crystal Boutik";
-
-
-            state.participants = [
-
-                {
-                    id: "demo-1",
-                    name: "Alice",
-                    comment: bonne,
-                    choice: "",
-                    answer: bonne,
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-2",
-                    name: "Bruno",
-                    comment: "Mauvaise réponse",
-                    choice: "",
-                    answer: "Mauvaise réponse",
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-3",
-                    name: "Caroline",
-                    comment: bonne,
-                    choice: "",
-                    answer: bonne,
-                    number: "",
-                    eligible: true,
-                    reason: ""
-                }
-
-            ];
-
-        } else if (
-            type === "nombre"
-        ) {
-
-            const cible =
-                state.currentGame.options.cible;
-
-
-            state.participants = [
-
-                {
-                    id: "demo-1",
-                    name: "Alice",
-                    comment: String(cible),
-                    choice: "",
-                    answer: "",
-                    number: String(cible),
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-2",
-                    name: "Bruno",
-                    comment: "25",
-                    choice: "",
-                    answer: "",
-                    number: "25",
-                    eligible: true,
-                    reason: ""
-                },
-
-                {
-                    id: "demo-3",
-                    name: "Caroline",
-                    comment: String(cible),
-                    choice: "",
-                    answer: "",
-                    number: String(cible),
-                    eligible: true,
-                    reason: ""
-                }
-
-            ];
-
+            ];  
+    
         } else {
 
             state.participants = [
@@ -2244,109 +1961,7 @@ if (
                 }
             );
 
-        }
-
-
-        /* -----------------------------------------------
-           QUESTION
-        ------------------------------------------------ */
-
-        if (
-            type === "question"
-        ) {
-
-            const bonne =
-                state.currentGame
-                    .options
-                    .bonneReponse;
-
-
-            list.forEach(
-                participant => {
-
-                    const answer =
-                        participant.answer ||
-                        extractAnswer(
-                            participant
-                        );
-
-
-                    participant.answer =
-                        answer;
-
-
-                    if (
-                        !answersEqual(
-                            answer,
-                            bonne,
-                            state.currentGame
-                                .options
-                                .ignorerMajuscules
-                        )
-                    ) {
-
-                        participant.eligible =
-                            false;
-
-                        participant.reason =
-                            "Mauvaise réponse.";
-
-                    }
-
-                }
-            );
-
-        }
-
-
-        /* -----------------------------------------------
-           NOMBRE
-        ------------------------------------------------ */
-
-        if (
-            type === "nombre"
-        ) {
-
-            const cible =
-                state.currentGame
-                    .options
-                    .cible;
-
-
-            list.forEach(
-                participant => {
-
-                    const number =
-                        Number(
-                            participant.number ||
-                            extractNumber(
-                                participant
-                            )
-                        );
-
-
-                    participant.number =
-                        number;
-
-
-                    if (
-                        !Number.isFinite(number) ||
-                        number !== cible
-                    ) {
-
-                        participant.eligible =
-                            false;
-
-                        participant.reason =
-                            "Nombre incorrect.";
-
-                    }
-
-                }
-            );
-
-        }
-
+        }   
 
         state.eligibleParticipants =
             list.filter(
@@ -2579,77 +2194,6 @@ const match =
         return "";
 
     }
-
-
-    /* =====================================================
-       REPONSE
-    ====================================================== */
-
-    function extractAnswer(participant) {
-
-        return (
-            participant.answer ||
-            participant.comment ||
-            ""
-        ).trim();
-
-    }
-
-
-    function answersEqual(
-        a,
-        b,
-        ignoreCase
-    ) {
-
-        let first =
-            String(a || "").trim();
-
-
-        let second =
-            String(b || "").trim();
-
-
-        if (ignoreCase) {
-
-            first =
-                first.toLowerCase();
-
-
-            second =
-                second.toLowerCase();
-
-        }
-
-
-        return first === second;
-
-    }
-
-
-    /* =====================================================
-       NOMBRE
-    ====================================================== */
-
-    function extractNumber(participant) {
-
-        const text =
-            participant.number ||
-            participant.comment ||
-            "";
-
-
-        const match =
-            String(text)
-                .match(/\b\d+\b/);
-
-
-        return match
-            ? Number(match[0])
-            : NaN;
-
-    }
-
 
     /* =====================================================
        AFFICHAGE PARTICIPANTS
@@ -4393,7 +3937,6 @@ function enregistrerHistorique() {
             winnersHistorique
 
     };
-
 
     /*
      * Pour l'instant :
