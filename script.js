@@ -19,7 +19,8 @@
     keywords: [],
     history: [],
     spinColumn: null,
-    spinResult: null
+    spinResult: null,
+    spinParticipantsConfirmed: false
 }; 
 
     /* =====================================================
@@ -2854,6 +2855,7 @@ function tirageSpin() {
 
         state.spinColumn =
             colonne.numero;
+       state.spinParticipantsConfirmed = false;
 
         const wheel =
             $("spinWheel");
@@ -2995,6 +2997,14 @@ function tirageSpin() {
 
         return;
     }
+
+   // Vérifier que les participants ont été confirmés.
+if (!state.spinParticipantsConfirmed) {
+    showToast(
+        "⚠️ Valide d'abord les participants de la colonne."
+    );
+    return;
+}
    
     // DEUXIÈME CLIC : faire tourner la roue et tirer le gagnant.
 
@@ -5356,6 +5366,7 @@ $("btnImporterCommentaires")
                 $("spinWheelStatus").textContent =
                     `✅ ${participantsColonne.length} participant(s) confirmé(s) dans la colonne ${state.spinColumn}.`;
 
+               state.spinParticipantsConfirmed = true;
                 $("btnValiderSpin").classList.add("hidden");
                 $("btnTirage").disabled = false;
 
