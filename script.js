@@ -2408,12 +2408,8 @@ if (type === "spin") {
 
                         const noms =
     colonne.participants.map(
-        participant =>
-            `<div class="spin-wheel-participant">
-                ${escapeHTML(participant.name)}
-            </div>`
-    ).join("");
-
+        participant => escapeHTML(participant.name)
+    ).join("<br>");
                         return `
                             <div
                                 class="spin-wheel-name"
