@@ -1155,6 +1155,16 @@ select:focus {
     box-sizing: border-box;
 }
 
+/* SEPARATION DES PARTICIPANTS SUR LA ROUE */
+.spin-wheel-participant {
+    padding: 3px 2px;
+    border-bottom: 1px solid rgba(255,255,255,0.8);
+}
+
+.spin-wheel-participant:last-child {
+    border-bottom: none;
+}
+
 .spin-wheel-center {
     position: absolute;
     top: 50%;
