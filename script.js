@@ -662,7 +662,6 @@ function afficherParticipantsRoueSpin(
 
                 </div>
 
-
                 <p class="help-text">
                     Le tirage pourra retenir les participants
                     ayant donné le nombre gagnant.
@@ -670,56 +669,9 @@ function afficherParticipantsRoueSpin(
 
             `;
 
-        }   
+        }           
 
-        /* -----------------------------------------------
-           PERSONNALISE
-        ------------------------------------------------ */
-
-        else if (type === "personnalise") {
-
-            html = `
-
-                <div class="form-group">
-
-                    <label for="reglePersonnalisee">
-                        Règle du jeu
-                    </label>
-
-                    <textarea
-                        id="reglePersonnalisee"
-                        rows="5"
-                        placeholder="Décris ici la règle particulière du jeu..."
-                    ></textarea>
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="methodePersonnalisee">
-                        Méthode de sélection
-                    </label>
-
-                    <select id="methodePersonnalisee">
-
-                        <option value="aleatoire">
-                            Tirage aléatoire
-                        </option>
-
-                        <option value="manuel">
-                            Validation manuelle puis tirage
-                        </option>
-
-                    </select>
-
-                </div>
-
-            `;
-
-        }
-
-               /* -----------------------------------------------
+       /* -----------------------------------------------
            SPIN
         ------------------------------------------------ */
 
@@ -1229,22 +1181,7 @@ lots,
                         : NaN
                 );
 
-        }     
-
-        if (type === "personnalise") {
-
-            options.regle =
-                $("reglePersonnalisee")
-                    ? $("reglePersonnalisee")
-                        .value.trim()
-                    : "";
-
-            options.methode =
-                $("methodePersonnalisee")
-                    ? $("methodePersonnalisee").value
-                    : "aleatoire";
-
-        }
+        }       
 
         return options;
 
