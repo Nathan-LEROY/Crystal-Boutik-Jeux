@@ -479,7 +479,7 @@ function afficherParticipantsRoueSpin(
             'input[name="typeJeu"]:checked'
         );
 
-        return checked ? checked.value : "simple";
+        return checked ? checked.value : "cadeaux";
 
     }
 
@@ -917,9 +917,6 @@ if (
     );
     return;
 }
-
-        const missionActive =
-            $("activerMission").checked;
 
         state.currentGame = {
 
@@ -4315,19 +4312,13 @@ function enregistrerHistorique() {
 
         $("participantsFile").value = "";
 
-        $("etatImport").textContent = "Aucun participant chargé.";
-
-        $("etatMission").textContent = "Aucun participant Mission spéciale.";
+        $("etatImport").textContent = "Aucun participant chargé.";        
 
         $("resultatValidation").innerHTML = "";
 
         $("resultatTirage").classList.add("hidden");
 
-        $("resultatTirage").innerHTML = "";
-
-        $("resultatMission").classList.add("hidden");
-
-        $("resultatMission").innerHTML = "";
+        $("resultatTirage").innerHTML = "";        
 
         updateStats();
 
@@ -4362,21 +4353,12 @@ function enregistrerHistorique() {
             "";
 
         $("listeConditions").innerHTML =
-            "";
-
-        $("activerMission").checked =
-            false;
-
-
-        $("configurationMission")
-            .classList.add("hidden");
-
+            "";      
 
         document.querySelector(
-            'input[name="typeJeu"][value="simple"]'
-        ).checked =
-            true;
-
+    'input[name="typeJeu"][value="cadeaux"]'
+).checked =
+    true;
 
         ajouterLot();
 
