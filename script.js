@@ -2886,7 +2886,9 @@ function tirageSpin() {
         return;
     }
 
-    // DEUXIÈME CLIC : tirer le gagnant de la colonne.
+   
+    // DEUXIÈME CLIC : faire tourner la roue et tirer le gagnant.
+
     const participantsColonne =
         participants.filter(
             (_, index) =>
@@ -2900,28 +2902,66 @@ function tirageSpin() {
         return;
     }
 
+    // Choisir le gagnant de la colonne.
     const winner =
         participantsColonne[
             randomIndex(participantsColonne.length)
         ];
 
-    state.spinResult = {
-        colonne: state.spinColumn,
-        winner
-    };
+    const wheel =
+        $("spinWheel");
 
-    state.winners.push(winner);
+    const status =
+        $("spinWheelStatus");
 
-    afficherResultatTirage();
+    const button =
+        $("btnTirage");
 
-    enregistrerHistorique();
+    // Bloquer les clics pendant la deuxième rotation.
+    button.disabled = true;
 
-    updateStats();
+    status.textContent =
+        "🎡 La roue tourne pour désigner le gagnant...";
 
-    showToast(
-        `🏆 ${winner.name} a gagné le Spin !`
-    );
+    // Faire tourner la roue une deuxième fois.
+    const rotationActuelle =
+        state.spinRotation || 0;
 
+    const rotationFinale =
+        rotationActuelle + (360 * 5);
+
+    state.spinRotation =
+        rotationFinale;
+
+    wheel.style.transform =
+        `rotate(${rotationFinale}deg)`;
+
+    // Attendre la fin de la rotation.
+    setTimeout(() => {
+
+        button.disabled = false;
+
+        status.textContent =
+            `🏆 ${winner.name} est le gagnant !`;
+
+        state.spinResult = {
+            colonne: state.spinColumn,
+            winner
+        };
+
+        state.winners.push(winner);
+
+        afficherResultatTirage();
+
+        enregistrerHistorique();
+
+        updateStats();
+
+        showToast(
+            `🏆 ${winner.name} a gagné le Spin !`
+        );
+
+    }, 5100);
 }
 /* =====================================================
    LANCER LE TIRAGE
