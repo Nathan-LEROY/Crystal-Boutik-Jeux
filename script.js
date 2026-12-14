@@ -2331,9 +2331,10 @@ if (
                 participant =>
                     participant.eligible
             );
-
        
         // AFFICHER LES PARTICIPANTS SUR LA ROUE SPIN
+       $("spinWheel").style.background = "";
+       
         if (
             type === "spin"
         ) {
@@ -2985,6 +2986,46 @@ function tirageSpin() {
         return;
     }
 
+   
+    // ADAPTER LE NOMBRE DE SECTEURS.
+    const couleursRoue = [
+        "#e53935",
+        "#f9a825",
+        "#43a047",
+        "#1e88e5",
+        "#8e24aa",
+        "#fb8c00",
+        "#00897b",
+        "#3949ab",
+        "#d81b60",
+        "#6d4c41"
+    ];
+
+    const angleSecteur =
+        360 / participantsColonne.length;
+
+    const segmentsRoue =
+        participantsColonne.map(
+            (_, index) => {
+
+                const debut =
+                    index * angleSecteur;
+
+                const fin =
+                    (index + 1) * angleSecteur;
+
+                const couleur =
+                    couleursRoue[
+                        index % couleursRoue.length
+                    ];
+
+                return `${couleur} ${debut}deg ${fin}deg`;
+
+            }
+        );
+
+    $("spinWheel").style.background =
+        `conic-gradient(${segmentsRoue.join(", ")})`;
    
     // AFFICHER UNIQUEMENT LES PARTICIPANTS
     // DE LA COLONNE SÉLECTIONNÉE.
