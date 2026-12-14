@@ -1365,37 +1365,7 @@ lots,
 
         $("descriptionJeuActif").textContent =
             state.currentGame.description ||
-            "Jeu-concours Crystal Boutik";
-
-
-        const mission =
-            state.currentGame.mission;
-
-
-        if (
-            mission &&
-            mission.active
-        ) {
-
-            $("zoneMissionJeu")
-                .classList.remove("hidden");
-
-
-            $("missionDescription").textContent =
-                mission.condition ||
-                "Mission spéciale";
-
-
-            $("missionRecompense").textContent =
-                mission.recompense ||
-                "Récompense";
-
-        } else {
-
-            $("zoneMissionJeu")
-                .classList.add("hidden");
-
-        }
+            "Jeu-concours Crystal Boutik";        
 
         if (
             state.currentGame.type === "cadeaux"
@@ -4456,158 +4426,12 @@ const lotIndex =
 
     renderChoixCadeaux();
 
-
     showToast(
         `🏆 ${winner.name} gagne le cadeau ${choice}.`
     );
 
-}
-    
-    /* =====================================================
-       MISSION SPECIALE
-    ====================================================== */
+}    
 
-    async function handleMissionFile(file) {
-
-        if (!file) {
-            return;
-        }
-
-
-        try {
-
-            const text =
-                await file.text();
-
-
-            state.missionParticipants =
-                parseParticipantsCSV(
-                    text
-                );
-
-
-            $("etatMission").textContent =
-                `📥 ${state.missionParticipants.length} participant(s) validé(s) pour la mission.`;
-
-
-            showToast(
-                "🔥 Participants de la mission chargés."
-            );
-
-        } catch (error) {
-
-            console.error(error);
-
-
-            $("etatMission").textContent =
-                "❌ Erreur lors de la lecture.";
-
-        }
-
-    }
-
-
-    function tirageMission() {
-
-        if (
-            !state.missionParticipants.length
-        ) {
-
-            showToast(
-                "⚠️ Aucun participant Mission spéciale."
-            );
-
-            return;
-
-        }
-
-
-        /*
-         * Même règle :
-         * un participant ayant déjà gagné
-         * ne peut pas gagner la mission
-         * si "un seul gain" est activé.
-         */
-
-        const disponibles =
-            obtenirParticipantsDisponibles(
-                state.missionParticipants
-            );
-
-
-        if (!disponibles.length) {
-
-            showToast(
-                "⚠️ Aucun participant disponible pour la mission."
-            );
-
-            return;
-
-        }
-
-
-        const winner =
-            disponibles[
-                randomIndex(
-                    disponibles.length
-                )
-            ];
-
-
-        const container =
-            $("resultatMission");
-
-
-        container.classList.remove(
-            "hidden"
-        );
-
-
-        container.innerHTML = `
-
-            <h3>
-                🔥 Mission spéciale
-            </h3>
-
-            <div class="winner-name">
-
-                ${escapeHTML(
-                    winner.name
-                )}
-
-            </div>
-
-            <div class="winner-prize">
-
-                Récompense :
-
-                ${
-                    escapeHTML(
-                        state.currentGame
-                            .mission
-                            .recompense ||
-                        "Récompense"
-                    )
-                }
-
-            </div>
-
-        `;
-
-        state.winners.push(
-            winner
-        );
-
-        enregistrerHistorique();
-
-        updateStats();
-
-
-        showToast(
-            "🔥 Mission spéciale tirée."
-        );
-
-    }
  /* =====================================================
    HISTORIQUE
 ===================================================== */
@@ -5088,11 +4912,9 @@ function enregistrerHistorique() {
                 "Supprimer tous les participants actuellement chargés ?"
             );
 
-
         if (!confirmation) {
             return;
         }
-
 
         state.participants =
             [];
@@ -5433,21 +5255,8 @@ $("btnImporterCommentaires")
     .addEventListener(
         "click",
         importerCommentairesFacebook
-    );
+    );     
        
-        $("missionFile")
-            .addEventListener(
-                "change",
-                function () {
-
-                    handleMissionFile(
-                        this.files[0]
-                    );
-
-                }
-            );
-
-
         /* -----------------------------------------------
            DEMO
         ------------------------------------------------ */
@@ -5582,19 +5391,7 @@ afficherParticipantsRoueSpin(
             .addEventListener(
                 "click",
                 lancerTirage
-            );
-
-
-        /* -----------------------------------------------
-           MISSION
-        ------------------------------------------------ */
-
-        $("btnTirageMission")
-            .addEventListener(
-                "click",
-                tirageMission
-            );
-
+            );      
 
         /* -----------------------------------------------
            HISTORIQUE
