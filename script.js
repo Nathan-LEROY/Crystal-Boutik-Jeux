@@ -2900,11 +2900,19 @@ const match =
 
                                 <div class="participant-name">
 
-                                    ${escapeHTML(
-                                        participant.name
-                                    )}
+    ${escapeHTML(participant.name)}
 
-                                </div>
+    ${
+        state.currentGame &&
+        state.currentGame.type === "spin" &&
+        participant.spinLabel
+            ? `<span class="participant-spin-label">
+                (${escapeHTML(participant.spinLabel)})
+              </span>`
+            : ""
+    }
+
+</div>
 
                                 <div class="participant-info">
 
@@ -3133,12 +3141,17 @@ afficherParticipantsRoueSpin(colonnes, 36, true);
                     </h4>
 
                     ${colonne.participants.map(
-                        participant => `
-                            <div class="winner-name">
-                                ${escapeHTML(participant.name)}
-                            </div>
-                        `
-                    ).join("")}
+    participant => `
+        <div class="winner-name">
+            <strong>
+                ${escapeHTML(participant.spinLabel || "")}
+            </strong>
+            —
+            ${escapeHTML(participant.name)}
+        </div>
+    `
+).join("")}
+
                 </div>
 
                 <p class="help-text">
