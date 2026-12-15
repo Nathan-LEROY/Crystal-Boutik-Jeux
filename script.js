@@ -19,6 +19,7 @@
     history: [],
     spinColumn: null,
     spinResult: null,
+    spinRotation: 0,
     spinParticipantsConfirmed: false
 }; 
 
