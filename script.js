@@ -1442,110 +1442,98 @@ lots,
 
 function importerCommentairesFacebook() {
 
-    console.log("🟢 Clic sur Importer les commentaires");
-   
-    const textarea =
-        $("commentairesFacebook");
-
-   console.log("📝 Zone commentaires :", textarea);
-   
-    const commentaires =
-        textarea.value.trim();
+    const textarea = $("commentairesFacebook");
+    const commentaires = textarea.value.trim();
 
     if (!commentaires) {
-
-        showToast(
-            "⚠️ Aucun commentaire à importer."
-        );
-
+        showToast("⚠️ Aucun commentaire à importer.");
         return;
     }
 
-    const lignes =
-        commentaires
-            .split(/\r?\n/)
-            .map(
-                ligne => ligne.trim()
-            )
-            .filter(Boolean);
+    const lignes = commentaires
+        .split(/\r?\n/)
+        .map(ligne => ligne.trim())
+        .filter(Boolean);
 
     const participants = [];
 
-    lignes.forEach(
-        (ligne, index) => {
+    const choixDisponibles = obtenirChoixCadeaux();
 
-            let nom = "";
-            let commentaire = "";
+    lignes.forEach((ligne, index) => {
 
-            /*
-             * Format :
-             * Nom : commentaire
-             * Nom - commentaire
-             * Nom | commentaire
-             */
+        let nom = "";
+        let commentaire = "";
+        let choice = "";
 
-            const separation =
-                ligne.match(
-                    /^(.+?)\s*(?::|-|\|)\s*(.+)$/
-                );
+        // Reconnaître le format : Nom,Commentaire,Choix
+        const colonnes = ligne.split(",");
+
+        const dernierChamp =
+            colonnes.length >= 3
+                ? colonnes[colonnes.length - 1].trim().toUpperCase()
+                : "";
+
+        if (
+            colonnes.length >= 3 &&
+            choixDisponibles.includes(dernierChamp)
+        ) {
+
+            nom = colonnes[0].trim();
+
+            choice = dernierChamp;
+
+            commentaire = colonnes
+                .slice(1, -1)
+                .join(",")
+                .trim();
+
+        } else {
+
+            // Formats Facebook classiques
+            const separation = ligne.match(
+                /^(.+?)\s*(?::|-|\|)\s*(.+)$/
+            );
 
             if (separation) {
 
-                nom =
-                    separation[1].trim();
-
-                commentaire =
-                    separation[2].trim();
+                nom = separation[1].trim();
+                commentaire = separation[2].trim();
 
             } else {
 
-                nom =
-                    `Participant ${index + 1}`;
+                nom = `Participant ${index + 1}`;
+                commentaire = ligne;
 
-                commentaire =
-                    ligne;
             }
-
-            if (!nom || !commentaire) {
-                return;
-            }
-
-            participants.push({
-
-                id:
-                    `fb-${Date.now()}-${index}-${Math.random()
-                        .toString(36)
-                        .slice(2, 8)}`,
-
-                name:
-                    nom,
-
-                comment:
-                    commentaire,
-
-                                choice:
-                    "",
-
-                eligible:
-                    true,
-
-                reason:
-                    ""
-
-            });
-
         }
-    );
 
-    state.participants =
-        participants;
+        if (!nom || !commentaire) {
+            return;
+        }
 
+        participants.push({
+
+            id: `fb-${Date.now()}-${index}-${Math.random()
+                .toString(36)
+                .slice(2, 8)}`,
+
+            name: nom,
+            comment: commentaire,
+            choice: choice,
+
+            eligible: true,
+            reason: ""
+
+        });
+
+    });
+
+    state.participants = participants;
     state.eligibleParticipants = [];
     state.winners = [];
     state.giftResults = [];
-
-state.spinColumn = null;
-state.spinResult = null;
+    state.spinColumn = null;
+    state.spinResult = null;
 
     $("etatImportCommentaires").textContent =
         `💬 ${participants.length} commentaire(s) importé(s).`;
@@ -1554,11 +1542,9 @@ state.spinResult = null;
         `📥 ${participants.length} participant(s) importé(s) depuis Facebook.`;
 
     updateStats();
-
     renderParticipants();
 
-    $("resultatValidation").innerHTML =
-        "";
+    $("resultatValidation").innerHTML = "";
 
     showToast(
         `✅ ${participants.length} participant(s) importé(s).`
