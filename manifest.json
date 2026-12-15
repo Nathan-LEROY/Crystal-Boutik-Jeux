@@ -1,0 +1,14 @@
+
+{
+  "id": "./",
+  "name": "CRYSTAL BOUTIK - Gestionnaire de jeux-concours",
+  "short_name": "Crystal Boutik",
+  "description": "Application de gestion des jeux-concours et tirages au sort de Crystal Boutik.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#1b5e20",
+  "lang": "fr"
+}
