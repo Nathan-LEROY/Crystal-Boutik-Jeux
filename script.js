@@ -657,7 +657,6 @@ function afficherParticipantsRoueSpin(
 
     }
 
-
     function renumeroterLots() {
 
         document.querySelectorAll(".lot-item").forEach(
@@ -1298,31 +1297,7 @@ lots,
                     "cadeau",
                     "gift"
                 ]
-            );
-
-
-        const answerIndex =
-            findColumn(
-                headers,
-                [
-                    "reponse",
-                    "réponse",
-                    "answer"
-                ]
-            );
-
-
-        const numberIndex =
-            findColumn(
-                headers,
-                [
-                    "nombre",
-                    "number",
-                    "numero",
-                    "numéro"
-                ]
-            );
-
+            );    
 
         const start =
             (
@@ -1333,9 +1308,7 @@ lots,
                 ? 1
                 : 0;
 
-
         const participants = [];
-
 
         for (
             let i = start;
@@ -1368,25 +1341,8 @@ lots,
                     choiceIndex !== -1
                         ? row[choiceIndex]
                         : ""
-                ) || "";
-
-
-            const answer =
-                (
-                    answerIndex !== -1
-                        ? row[answerIndex]
-                        : ""
-                ) || "";
-
-
-            const number =
-                (
-                    numberIndex !== -1
-                        ? row[numberIndex]
-                        : ""
-                ) || "";
-
-
+                ) || "";            
+           
             if (!name.trim()) {
                 continue;
             }
@@ -1407,12 +1363,6 @@ lots,
 
                 choice:
                     choice.trim(),
-
-                answer:
-                    answer.trim(),
-
-                number:
-                    number.trim(),
 
                 eligible:
                     true,
@@ -1572,13 +1522,7 @@ function importerCommentairesFacebook() {
                 comment:
                     commentaire,
 
-                choice:
-                    "",
-
-                answer:
-                    "",
-
-                number:
+                                choice:
                     "",
 
                 eligible:
@@ -1655,12 +1599,7 @@ state.spinResult = null;
             comment: "Je participe",
 
             choice: "",
-
-            answer: "",
-
-            number: "",
-
-            eligible: true,
+eligible: true,
 
             reason: ""
 
@@ -3883,12 +3822,10 @@ function enregistrerHistorique() {
         const lines = [
 
             [
-                "Nom",
-                "Commentaire",
-                "Choix",
-                "Réponse",
-                "Nombre"
-            ].join(";")
+    "Nom",
+    "Commentaire",
+    "Choix"
+].join(";")
 
         ];
 
@@ -3899,18 +3836,10 @@ function enregistrerHistorique() {
                 lines.push(
 
                     [
-
-                        participant.name,
-
-                        participant.comment,
-
-                        participant.choice,
-
-                        participant.answer,
-
-                        participant.number
-
-                    ]
+    participant.name,
+    participant.comment,
+    participant.choice
+]
                         .map(csvEscape)
                         .join(";")
 
