@@ -460,7 +460,8 @@
 
         </div>
 
-        <!-- ======================================================
+        
+<!-- ======================================================
      IMPORT COMMENTAIRES FACEBOOK
 ======================================================= -->
 
@@ -469,9 +470,62 @@
     <h3>💬 Commentaires Facebook</h3>
 
     <p class="help-text">
-        Copie les commentaires de ta publication Facebook
-        et colle-les ici. L'application recherchera
-        automatiquement les mots-clés de participation.
+        Colle le lien de ta publication Facebook pour récupérer
+        automatiquement les commentaires avec le nom de leur auteur.
+        Les commentaires sans nom seront ignorés.
+    </p>
+
+    <div class="form-group">
+        <label for="lienPublicationFacebook">
+            🔗 Lien de la publication Facebook
+        </label>
+
+        <input
+            type="url"
+            id="lienPublicationFacebook"
+            placeholder="https://www.facebook.com/..."
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="motDePasseApplication">
+            🔐 Mot de passe d'accès
+        </label>
+
+        <input
+            type="password"
+            id="motDePasseApplication"
+            placeholder="Saisir ton mot de passe Cloudflare"
+            autocomplete="current-password"
+        >
+    </div>
+
+    <div class="button-row">
+
+        <button
+            type="button"
+            id="btnImporterFacebookAuto"
+            class="btn btn-primary"
+        >
+            📥 Récupérer les commentaires Facebook
+        </button>
+
+    </div>
+
+    <div
+        id="etatImportFacebookAuto"
+        class="status-box"
+    >
+        En attente d'une publication Facebook.
+    </div>
+
+    <hr>
+
+    <h3>📋 Importation manuelle</h3>
+
+    <p class="help-text">
+        Tu peux toujours coller manuellement les commentaires
+        si nécessaire.
     </p>
 
     <div class="form-group">
@@ -483,12 +537,7 @@
         <textarea
             id="commentairesFacebook"
             rows="8"
-            placeholder="Exemple :
-
-Alice : Je participe
-Bruno : Je choisis B
-Caroline : Mon choix C
-David : Je participe pour A"
+            placeholder="Alice : Je participe&#10;Bruno : Je choisis B"
         ></textarea>
 
     </div>
@@ -500,7 +549,7 @@ David : Je participe pour A"
             id="btnImporterCommentaires"
             class="btn btn-primary"
         >
-            💬 Importer les commentaires
+            💬 Importer manuellement
         </button>
 
     </div>
@@ -509,11 +558,11 @@ David : Je participe pour A"
         id="etatImportCommentaires"
         class="status-box"
     >
-        Aucun commentaire Facebook importé.
+        Aucun commentaire manuel importé.
     </div>
 
 </div>
-        
+       
 <!-- ======================================================
      MOTS-CLES DE PARTICIPATION
 ======================================================= -->
