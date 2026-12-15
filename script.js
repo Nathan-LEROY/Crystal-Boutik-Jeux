@@ -1436,6 +1436,177 @@ lots,
 
     }
 
+   
+/* =====================================================
+   IMPORT AUTOMATIQUE FACEBOOK VIA CLOUDFLARE
+===================================================== */
+
+async function importerCommentairesFacebookAutomatique() {
+
+    const lien = $("lienPublicationFacebook").value.trim();
+    const motDePasse = $("motDePasseApplication").value;
+    const statut = $("etatImportFacebookAuto");
+    const bouton = $("btnImporterFacebookAuto");
+
+    if (!lien) {
+        statut.textContent = "⚠️ Colle le lien de la publication Facebook.";
+        return;
+    }
+
+    if (!motDePasse) {
+        statut.textContent = "⚠️ Saisis ton mot de passe d'accès.";
+        return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "⏳ Récupération en cours...";
+    statut.textContent = "Connexion à Facebook en cours...";
+
+    try {
+
+        const response = await fetch(
+            "https://crystal-boutik-facebook-api.jjandrianarivony.workers.dev/import-comments",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-App-Password": motDePasse
+                },
+                body: JSON.stringify({
+                    postUrl: lien
+                })
+            }
+        );
+
+        const resultat = await response.json();
+
+        if (!response.ok || !resultat.success) {
+            throw new Error(
+                resultat.error || "Impossible de récupérer les commentaires."
+            );
+        }
+
+        const commentaires = resultat.comments || [];
+
+        const participants = [];
+        const idsVus = new Set();
+
+        let sansNom = 0;
+        let reponsesPage = 0;
+        let sansMessage = 0;
+
+        commentaires.forEach(commentaire => {
+
+            const nom = commentaire.from?.name?.trim() || "";
+            const auteurId = commentaire.from?.id || "";
+            const message = (commentaire.message || "").trim();
+            const id = commentaire.id;
+
+            // Ignorer les commentaires sans nom réel
+            if (!nom) {
+                sansNom++;
+                return;
+            }
+
+            // Ignorer les réponses publiées par Crystal Boutik
+            if (auteurId === "1285022544696031") {
+                reponsesPage++;
+                return;
+            }
+
+            // Ignorer les commentaires sans texte
+            if (!message) {
+                sansMessage++;
+                return;
+            }
+
+            // Éviter les doublons
+            if (!id || idsVus.has(id)) {
+                return;
+            }
+
+            idsVus.add(id);
+
+            participants.push({
+
+                id: `fb-${id}`,
+
+                name: nom,
+                comment: message,
+                choice: "",
+
+                eligible: true,
+                reason: ""
+
+            });
+
+        });
+
+        if (!participants.length) {
+
+            statut.textContent =
+                `⚠️ Aucun participant identifiable. ` +
+                `${sansNom} commentaire(s) sans nom ignoré(s).`;
+
+            return;
+        }
+
+        // Remplacer la liste actuelle des participants
+        state.participants = participants;
+        state.eligibleParticipants = [];
+        state.winners = [];
+        state.giftResults = [];
+        state.spinColumn = null;
+        state.spinResult = null;
+
+        $("etatImport").textContent =
+            `📥 ${participants.length} participant(s) importé(s) depuis Facebook.`;
+
+        $("resultatValidation").innerHTML = "";
+
+        updateStats();
+        renderParticipants();
+
+        let message =
+            `✅ ${participants.length} participant(s) importé(s). ` +
+            `${sansNom} sans nom ignoré(s).`;
+
+        if (reponsesPage) {
+            message += ` ${reponsesPage} réponse(s) de la Page ignorée(s).`;
+        }
+
+        if (sansMessage) {
+            message += ` ${sansMessage} commentaire(s) vide(s) ignoré(s).`;
+        }
+
+        if (resultat.truncated) {
+            message += " ⚠️ Certains commentaires supplémentaires n'ont pas été récupérés (limite de pagination).";
+        }
+
+        statut.textContent = message;
+
+        showToast(
+            `✅ ${participants.length} participant(s) identifié(s).`
+        );
+
+    } catch (error) {
+
+        console.error("Erreur import Facebook :", error);
+
+        statut.textContent =
+            `❌ ${error.message}`;
+
+        showToast("❌ Échec de l'importation Facebook.");
+
+    } finally {
+
+        bouton.disabled = false;
+        bouton.textContent = "📥 Récupérer les commentaires Facebook";
+
+    }
+
+}
+
   /* =====================================================
    IMPORT COMMENTAIRES FACEBOOK
 ===================================================== */
@@ -4248,6 +4419,154 @@ $("btnImporterCommentaires")
         "click",
         importerCommentairesFacebook
     );     
+
+       // IMPORT AUTOMATIQUE FACEBOOK
+$("btnImporterFacebookAuto")
+    .addEventListener(
+        "click",
+        importerCommentairesFacebookAuto
+    );
+
+       $("btnImporterFacebookAuto")
+    .addEventListener(
+        "click",
+        importerCommentairesFacebookAutomatique
+    );
+
+       
+/* =========================================================
+   IMPORT AUTOMATIQUE DES COMMENTAIRES FACEBOOK
+========================================================= */
+
+async function importerCommentairesFacebookAuto() {
+
+    const lien = $("lienPublicationFacebook").value.trim();
+    const motDePasse = $("motDePasseApplication").value;
+    const statut = $("etatImportFacebookAuto");
+    const bouton = $("btnImporterFacebookAuto");
+
+    if (!lien) {
+        statut.textContent = "⚠️ Colle le lien de la publication Facebook.";
+        return;
+    }
+
+    if (!motDePasse) {
+        statut.textContent = "⚠️ Saisis le mot de passe de l'application.";
+        return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "⏳ Importation en cours...";
+    statut.textContent = "Connexion à Facebook en cours...";
+
+    try {
+
+        const response = await fetch(
+            "https://crystal-boutik-facebook-api.jjandrianarivony.workers.dev/import-comments",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-App-Password": motDePasse
+                },
+                body: JSON.stringify({
+                    postUrl: lien
+                })
+            }
+        );
+
+        const resultat = await response.json();
+
+        if (!response.ok || !resultat.success) {
+            throw new Error(
+                resultat.error || "Impossible d'importer les commentaires."
+            );
+        }
+
+        const commentaires = Array.isArray(resultat.comments)
+            ? resultat.comments
+            : [];
+
+        const commentairesUniques = new Map();
+
+        commentaires.forEach(commentaire => {
+
+            const nom = commentaire.from?.name?.trim() || "";
+            const message = commentaire.message?.trim() || "";
+            const auteurId = commentaire.from?.id || "";
+
+            // Ignorer les commentaires sans nom ou sans message
+            if (!nom || !message) {
+                return;
+            }
+
+            // Ignorer les réponses publiées par la Page Crystal Boutik
+            if (auteurId === "1285022544696031") {
+                return;
+            }
+
+            // Éviter les doublons
+            const id = commentaire.id || `${nom}-${message}`;
+
+            if (!commentairesUniques.has(id)) {
+                commentairesUniques.set(id, {
+                    id: `fb-${id}`,
+                    name: nom,
+                    comment: message,
+                    choice: "",
+                    eligible: true,
+                    reason: ""
+                });
+            }
+
+        });
+
+        const participants = Array.from(commentairesUniques.values());
+
+        if (participants.length === 0) {
+            statut.textContent =
+                "⚠️ Aucun commentaire avec un nom d'auteur disponible n'a été trouvé.";
+            return;
+        }
+
+        // Mettre à jour les participants
+        state.participants = participants;
+        state.eligibleParticipants = [];
+        state.winners = [];
+        state.giftResults = [];
+        state.spinColumn = null;
+        state.spinResult = null;
+        state.spinParticipantsConfirmed = false;
+
+        const ignores = commentaires.length - participants.length;
+
+        $("etatImport").textContent =
+            `📥 ${participants.length} participant(s) importé(s) depuis Facebook.`;
+
+        updateStats();
+        renderParticipants();
+
+        $("resultatValidation").innerHTML = "";
+
+        statut.textContent =
+            `✅ ${participants.length} participant(s) importé(s). ${ignores} commentaire(s) ignoré(s), notamment sans nom d'auteur disponible.`;
+
+        showToast(
+            `✅ ${participants.length} participant(s) importé(s) depuis Facebook.`
+        );
+
+    } catch (error) {
+
+        console.error("Erreur import Facebook :", error);
+
+        statut.textContent = "❌ " + error.message;
+
+    } finally {
+
+        bouton.disabled = false;
+        bouton.textContent = "📥 Importer automatiquement";
+    }
+}
        
         /* -----------------------------------------------
            DEMO
